@@ -1,5 +1,4 @@
 ---
-title: "Some title"
 output: github_document
 ---
 
