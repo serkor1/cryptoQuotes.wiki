@@ -27,7 +27,7 @@ up-to-date.
 
 You can also embed plots, for example:
 
-![](cryptoQuotes_files/figure-gfm/pressure-1.png)<!-- -->
+![](Home_files/figure-gfm/pressure-1.png)<!-- -->
 
 In that case, don’t forget to commit and push the resulting figure
 files, so they display on GitHub.
