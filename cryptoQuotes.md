@@ -1,4 +1,3 @@
-
 ## CryptoQuotes: Wiki
 
 This is an R Markdown document. Markdown is a simple formatting syntax
