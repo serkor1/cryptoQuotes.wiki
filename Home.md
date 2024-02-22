@@ -3,12 +3,22 @@
 <!-- badges: start -->
 <!-- badges: end -->
 
-**NOTE:** This wiki is still a work in progress.
+> This `wiki` covers the details about the `source`-code, that is deemed
+> unfit for `pkgdown` and `vignettes`. For general use of the
+> `cryptoQuotes`-package please \> refer to the general documentation on
+> [pkgdown](https://serkor1.github.io/cryptoQuotes/) or the `vignettes`
+> by running `vignette(package = "cryptoQuotes")`.
+
+## Introduction
 
 `cryptoQuotes` is a high-level API-client to public market data
-endpoints. Although all documentation can be found on the various APIs,
-this wiki collects all essential documentation for the users of
-`cryptoQuotes`.
+endpoints from various `API`-providers. Collecting multiple
+`API`-providers into a single point of entry comes with a range of
+benefits, and limits. In this wiki these benefits and limits will be
+discussed, and a future `roadmap` will be published.
 
-> For general usage of the `cryptoQuotes`-package please refer to online
-> [documentation](https://serkor1.github.io/cryptoQuotes/)
+### Table of Contents
+
+- [Cryptocurrrency Price Data](Cryptocurrrency%20Price%20Data) includes
+  a discussion about the possible pitfalls of using fixed `tickers`
+  across available `exchanges`, and the limits of each.

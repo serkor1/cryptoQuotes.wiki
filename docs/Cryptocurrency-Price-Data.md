@@ -10,7 +10,7 @@ Different `exchanges`, different `ticker` notation - mostly. The
 specific pattern and/or algorithm for the naming of the tickers. Below
 is a sample of `tickers` across exchanges.
 
-<table style="width:100% !important; color: black; width: auto !important; margin-left: auto; margin-right: auto;" class="table table-striped table-hover table-condensed table-bordered">
+<table class="table table-striped table-hover table-condensed table-bordered" style="color: black; width: auto !important; margin-left: auto; margin-right: auto;">
 <caption>
 Ticker naming across exchanges
 </caption>
@@ -33,72 +33,72 @@ kraken
 <tbody>
 <tr>
 <td style="text-align:left;">
-RAYBNB
+XRPTUSD
 </td>
 <td style="text-align:center;">
-FLIP-USDT
+CELR-USDT
 </td>
 <td style="text-align:center;">
-UTED_USDT
+BAR_USDT
 </td>
 <td style="text-align:center;">
-IDEXUSD
+CELREUR
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-USDTBIDR
+WBTCETH
 </td>
 <td style="text-align:center;">
-ANALOS-USDT
+JASMY-USDT
 </td>
 <td style="text-align:center;">
-GOAL_USDT
+STRM_USDT
 </td>
 <td style="text-align:center;">
-NEARUSD
+ZRXUSD
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-GTCUSDT
+SYNUSDT
 </td>
 <td style="text-align:center;">
-FX-BTC
+KMD-USDT
 </td>
 <td style="text-align:center;">
-PLANETS_USDT
+XACT_USDT
 </td>
 <td style="text-align:center;">
-INJUSD
+POLSUSD
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-POLSBNB
+HIFIUSDT
 </td>
 <td style="text-align:center;">
-AXS3L-USDT
+ASTRA-USDT
 </td>
 <td style="text-align:center;">
-GMCOIN_USDT
+GET_USDT
 </td>
 <td style="text-align:center;">
-ROOKEUR
+XETHZCAD
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-ETHUAH
+SUIEUR
 </td>
 <td style="text-align:center;">
-LTC-USDT
+ETHDOWN-USDT
 </td>
 <td style="text-align:center;">
-AST_USDT
+VSP_USDT
 </td>
 <td style="text-align:center;">
-UNFIEUR
+HDXEUR
 </td>
 </tr>
 </tbody>

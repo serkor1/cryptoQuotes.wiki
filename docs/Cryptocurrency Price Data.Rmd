@@ -43,7 +43,7 @@ kableExtra::kable_styling(
     align = 'lccc',
     table.attr = "style='width:100% !important;'",
     x = tickers,
-    format = 'html'
+    format = 'markdown'
   ),
   full_width = FALSE,
   position = 'center',
