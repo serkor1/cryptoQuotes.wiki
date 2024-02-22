@@ -1,5 +1,6 @@
 ---
 output: github_document
+always_allow_html: true
 ---
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
@@ -11,62 +12,150 @@ knitr::opts_chunk$set(
 )
 ```
 
-# OHLC-V market data
+The API documentation and its quality varies significantly across exchanges and, especially, between `spot`- and `futures`-markets.
 
-## Kraken
+BitMart, for example, doesn't provide an upper limit of returned data in futures markets, but has a limit on 200 for the spot market. 
 
-`kraken` returns at most 720 rows per call
+A safe assumption in such cases is that the number of available data is limited by the listing date. Given this uncertainty, however, the `cryptoQuotes`-package puts an upper limit on the date range for 200, to ensure consistency across exchanges
+
+In this document the limits are inferred from the API documentation if declared; if this cant be inferred then the upper-limit is identified by extending the calls gradually until the API-endpoint produces an error.
+
+## Tickers
+
+Different `exchanges`, different `ticker` notation - mostly. The `tickers` have not been streamlined across `exchanges`, as there is no specific pattern and/or algorithm for the naming of the tickers. 
 
 ```{r}
-## 1) get BTC 
-## from kraken
-BTC <- cryptoQuotes::getQuote(
-    ticker = "XBTUSD",
-    source = "kraken",
-    futures = FALSE,
-    from = as.character(Sys.Date() - 1000),
-    to   = as.character(Sys.Date())
-  )
+## 1) setup exchange names
+## to pass into names and available_tickers
+exchange <- c("binance", "kucoin", "bitmart", "kraken")
 
-## 2) count number
-## of returned rows
-nrow(BTC)
+## 2) collect tickers
+## and take a sample
+tickers <- lapply(
+  exchange,
+  function(exchange){
+    sample(cryptoQuotes::available_tickers(exchange,futures = FALSE), 5)
+    }
+  )
+## 3) set names
+## and convert to data.frame
+names(tickers) <- exchange; tickers <- as.data.frame(tickers)
+
+## 4) present
+## data in table
+kableExtra::kable_styling(
+  knitr::kable(
+    caption = 'Ticker Naming Convention',
+    align = 'lccc',
+    table.attr = "style='width:100% !important;'",
+    x = tickers,
+    format = 'html'
+  ),
+  full_width = FALSE,
+  position = 'center',
+  bootstrap_options = c("striped", "hover", "condensed", "bordered")
+)
 ```
 
-## Bitmart
 
-`Bitmart` returns at most 200 rows per call, and will throw an error if it exceeds
-that limit.
+Although it could possible to map a set of `tickers` to the actual required `tickers` this would be hard to debug, and harder to maintain as the ecosystem evolves.
+
+
+## Returned data
+
+```{r, echo = FALSE}
+# 1) Supported Exchanges
+exchange <- c('Binance', 'Kucoin', 'BitMart', 'Kraken')
+
+# 2) create
+# table
+kableExtra::kable_styling(
+  knitr::kable(
+    caption = 'Maximum Returned Number of Rows',
+    align = 'lccc',
+    table.attr = "style='width:100% !important;'",
+    col.names = c('Exchange', 'Spot', 'Futures'),
+    x = data.frame(
+      Exchange  = exchange,
+      Spot = c(1000, 1500, 200, 720),
+      Futures = c(1500, 200, 1200, 5000)
+    ),
+    format = 'html'
+  ),
+  full_width = FALSE,
+  position = 'center',
+  bootstrap_options = c("striped", "hover", "condensed", "bordered")
+)
+```
+
+## Implication
+
+
+
+
+The implication of the upper-limits is that, naturally, your `call` can't exceed the specified number. A workaround is to use, for example, the `lapply()`-function to get the amount of data that you need.
+
+Assume that you need 1440 rows of data that is only available on Kraken, then one solution is the following
 
 ```{r}
-## 1) get BTC 
-## from kraken
-BTC <- try(
-  cryptoQuotes::getQuote(
-    ticker = "BTC_USDT",
-    source = "bitmart",
-    futures = FALSE,
-    from = as.character(Sys.Date() - 1000),
-    to   = as.character(Sys.Date())
-  )
+## 1) generate a sequance
+## of dates
+dates <- seq(
+  from = Sys.time(),
+  by = "-1 hour",
+  length.out = 1440
 )
 
-```
-```{r}
-## 1) get BTC 
-## from kraken
-BTC <- try(
-  cryptoQuotes::getQuote(
-    ticker = "BTC_USDT",
-    source = "bitmart",
-    futures = FALSE,
-    from = as.character(Sys.Date() - 200),
-    to   = as.character(Sys.Date())
-  )
+## 2) split the sequence
+## in multiples of 100
+## by assigning numbers
+## to each indices of 100
+idx <- rep(
+  x = 1:2,
+  each = 720
+)
+
+## 3) use the idx to split
+## the dates into equal parts
+split_dates <- split(
+  x = dates,
+  f = idx
+)
+
+## 4) collect all all
+## calls in a list
+## using lapply
+ohlc <- lapply(
+  X = split_dates,
+  FUN = function(dates){
+    
+    
+    Sys.sleep(1)
+    
+    cryptoQuotes::get_quote(
+      ticker = "XBTUSDT",
+      source = "kraken",
+      futures = FALSE,
+      interval = "1h",
+      from = min(dates),
+      to   = max(dates)
+    )
+    
+  })
+
+## 4.1) rbind all
+## elements
+ohlc <- do.call(
+  what = rbind, 
+  args = ohlc
 )
 
 
-## 2) count number
-## of returned rows
-nrow(BTC)
+## 4.2) print the
+## number of rows
+cat(
+  "OHLC has",nrow(ohlc), "rows!"
+)
 ```
+
+
