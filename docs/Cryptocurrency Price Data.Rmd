@@ -8,7 +8,9 @@ always_allow_html: true
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
-  comment = "#>"
+  comment = "#>",
+  message = FALSE,
+  warning = FALSE
 )
 ```
 
@@ -16,7 +18,7 @@ knitr::opts_chunk$set(
 
 ### Naming Conventions
 
-Different `exchanges`, different `ticker` notation - mostly. The `tickers` have not been streamlined across `exchanges`, as there is no specific pattern and/or algorithm for the naming of the tickers. Below is a sample of `tickers` across exchanges.
+Different `exchanges`, different `ticker` notation - mostly. The `tickers` have not been streamlined across `exchanges`, as there is no specific pattern and/or algorithm for the naming of the tickers. Below is a sample of `tickers` across exchanges for the cryptocurrency `SEI`,
 
 ```{r, echo = FALSE}
 ## 1) setup exchange names
@@ -50,25 +52,8 @@ tickers <- lapply(
 tickers <- data.table::rbindlist(
   tickers
 )
-# 
-# ## 3) set names
-# ## and convert to data.frame
-# names(tickers) <- exchange; tickers <- as.data.frame(tickers)
-# 
-# ## 4) present
-# ## data in table
-# kableExtra::kable_styling(
-#   knitr::kable(
-#     caption = 'Ticker naming across exchanges',
-#     align = 'lccc',
-#     table.attr = "style='width:100% !important;'",
-#     x = tickers,
-#     format = 'markdown'
-#   ),
-#   full_width = FALSE,
-#   position = 'center',
-#   bootstrap_options = c("striped", "hover", "condensed", "bordered")
-# )
+
+
 ```
 
 
@@ -97,28 +82,30 @@ DT <- dcast(
   exchange ~ market,value.var = "ticker"
 )
 
+DT$exchange <- stringr::str_to_title(
+  DT$exchange
+)
 
-library(gt)
-temp <- gt(DT)
+colnames(DT) <- stringr::str_to_title(
+  colnames(DT)
+)
 
 
 
-temp |> gt::tab_header(
-  title = "Tickers",
-  subtitle = "Ticker Naming Convention"
-) |>
-  tab_spanner(
-    label = "Market",
-    columns = c(futures, spot)
-  )  |>
-  tab_row_group(
-    label = "ATOM",
-    rows = matches("ATOM")
-  ) |> tab_row_group(
-    label = "SEI",
-    rows = matches("SEI")
-  )
-
+## 4) present
+## data in table
+kableExtra::kable_styling(
+  knitr::kable(
+    caption = 'Ticker naming across exchanges',
+    align = 'lcc',
+    table.attr = "style='width:100% !important;'",
+    x = DT,
+    format = 'markdown'
+  ),
+  full_width = FALSE,
+  position = 'center',
+  bootstrap_options = c("striped", "hover", "condensed", "bordered")
+)
 ```
 
 
