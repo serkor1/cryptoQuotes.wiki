@@ -28,4 +28,4 @@ knitr::opts_chunk$set(
 
 ### Table of Contents
 
-- [Cryptocurrrency-Price-Data](Cryptocurrrency Price Data) includes a discussion about the possible pitfalls of using fixed `tickers` across available `exchanges`, and the limits of each.
+- [Cryptocurrrency-Price-Data](Cryptocurrrency-Price-Data) includes a discussion about the possible pitfalls of using fixed `tickers` across available `exchanges`, and the limits of each.
