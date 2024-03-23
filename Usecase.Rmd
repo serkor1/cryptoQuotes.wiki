@@ -15,7 +15,7 @@ knitr::opts_chunk$set(
 ## Cryptocurrency Market Data in R
 
 The main usecase of the `cryptoQuotes`-package is the available `get_`-functions. Below is a basic example of retrieving
-the daily price of Bitcoin and the fear and greed index from the last 14 days.
+the daily price of Bitcoin.
 
 ```{r}
 ## 1) get BTC
@@ -40,22 +40,8 @@ All the returned  objects are `xts`-objects.
 ## Charting
 
 ```{r}
-plotly::config(
-  cryptoQuotes::chart(
-  ticker = BTC,
-  main   = cryptoQuotes::kline(),
-  indicator = list(
-    cryptoQuotes::sma(n = 2)
-  ),
-  sub    = list(
-    cryptoQuotes::volume(),
-    cryptoQuotes::fgi(
-      fg_index
-    )
-  ) 
-),
-  staticPlot = TRUE
+quantmod::chartSeries(
+  x = BTC
 )
-
 ```
 
