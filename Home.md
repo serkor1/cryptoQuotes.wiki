@@ -29,6 +29,10 @@ discussed, and a future `roadmap` will be published.
 
 ### Table of Contents
 
-- [Cryptocurrrency-Price-Data](https://github.com/serkor1/cryptoQuotes/wiki/Cryptocurrency-Price-Data) includes a
-  discussion about the possible pitfalls of using fixed `tickers` across
-  available `exchanges`, and the limits of each.
+- [Cryptocurrrency Price
+  Data](https://github.com/serkor1/cryptoQuotes/wiki/Cryptocurrency-Price-Data)
+  includes a discussion about the possible pitfalls of using fixed
+  `tickers` across available `exchanges`, and the limits of each.
+
+- [Roadmap](https://github.com/serkor1/cryptoQuotes/wiki/Roadmap)
+  includes a full list of currently planned future updates.
