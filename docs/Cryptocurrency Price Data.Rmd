@@ -12,7 +12,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-## Available Tickers
+## :information_source: Available Tickers
 
 ### Naming Conventions
 
@@ -21,35 +21,106 @@ Different `exchanges`, different `ticker` notation - mostly. The `tickers` have 
 ```{r, echo = FALSE}
 ## 1) setup exchange names
 ## to pass into names and available_tickers
-exchange <- c("binance", "kucoin", "bitmart", "kraken")
+exchange <- sort(
+  c("binance", "kucoin", "bitmart", "kraken", "bybit")
+)
 
 ## 2) collect tickers
 ## and take a sample
 tickers <- lapply(
   exchange,
   function(exchange){
-    sample(cryptoQuotes::available_tickers(exchange,futures = FALSE), 5)
+    
+    rbind(
+      data.table::data.table(
+        exchange = exchange,
+        market  = "futures",
+        ticker  = cryptoQuotes::available_tickers(exchange,futures = TRUE)
+      ),
+      data.table::data.table(
+        exchange = exchange,
+        market = "spot",
+        ticker     = cryptoQuotes::available_tickers(exchange,futures = FALSE)
+      )
+    )
+    
   }
 )
-## 3) set names
-## and convert to data.frame
-names(tickers) <- exchange; tickers <- as.data.frame(tickers)
 
-## 4) present
-## data in table
-kableExtra::kable_styling(
-  knitr::kable(
-    caption = 'Ticker naming across exchanges',
-    align = 'lccc',
-    table.attr = "style='width:100% !important;'",
-    x = tickers,
-    format = 'markdown'
-  ),
-  full_width = FALSE,
-  position = 'center',
-  bootstrap_options = c("striped", "hover", "condensed", "bordered")
+tickers <- data.table::rbindlist(
+  tickers
 )
+# 
+# ## 3) set names
+# ## and convert to data.frame
+# names(tickers) <- exchange; tickers <- as.data.frame(tickers)
+# 
+# ## 4) present
+# ## data in table
+# kableExtra::kable_styling(
+#   knitr::kable(
+#     caption = 'Ticker naming across exchanges',
+#     align = 'lccc',
+#     table.attr = "style='width:100% !important;'",
+#     x = tickers,
+#     format = 'markdown'
+#   ),
+#   full_width = FALSE,
+#   position = 'center',
+#   bootstrap_options = c("striped", "hover", "condensed", "bordered")
+# )
 ```
+
+
+```{r,echo=FALSE}
+library(data.table)
+DT <- tickers[
+  grepl(
+    pattern = "sei.?usdt?",
+    x       = ticker,
+    ignore.case = TRUE
+  )
+]
+
+DT <- DT[
+  !grepl(
+    pattern = "usdc|tusd",
+    x = ticker,
+    ignore.case = TRUE
+  )
+]
+
+
+
+DT <- dcast(
+  DT,
+  exchange ~ market,value.var = "ticker"
+)
+
+
+library(gt)
+temp <- gt(DT)
+
+
+
+temp |> gt::tab_header(
+  title = "Tickers",
+  subtitle = "Ticker Naming Convention"
+) |>
+  tab_spanner(
+    label = "Market",
+    columns = c(futures, spot)
+  )  |>
+  tab_row_group(
+    label = "ATOM",
+    rows = matches("ATOM")
+  ) |> tab_row_group(
+    label = "SEI",
+    rows = matches("SEI")
+  )
+
+```
+
 
 
 Although it could possible to map a set of `tickers` to the actual required `tickers` this would be hard to debug, and harder to maintain as the ecosystem evolves.
