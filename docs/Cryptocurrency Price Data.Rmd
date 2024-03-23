@@ -56,7 +56,7 @@ tickers <- data.table::rbindlist(
 
 ```
 
-
+<div align="center">
 ```{r,echo=FALSE}
 library(data.table)
 DT <- tickers[
@@ -107,7 +107,7 @@ kableExtra::kable_styling(
   bootstrap_options = c("striped", "hover", "condensed", "bordered")
 )
 ```
-
+</div>
 
 
 Although it could possible to map a set of `tickers` to the actual required `tickers` this would be hard to debug, and harder to maintain as the ecosystem evolves.
