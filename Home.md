@@ -29,6 +29,6 @@ discussed, and a future `roadmap` will be published.
 
 ### Table of Contents
 
-- [Cryptocurrrency-Price-Data](Cryptocurrrency-Price-Data) includes a
+- [Cryptocurrrency-Price-Data](#Cryptocurrrency-Price-Data) includes a
   discussion about the possible pitfalls of using fixed `tickers` across
   available `exchanges`, and the limits of each.
