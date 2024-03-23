@@ -10,20 +10,22 @@ Different `exchanges`, different `ticker` notation - mostly. The
 specific pattern and/or algorithm for the naming of the tickers. Below
 is a sample of `tickers` across exchanges.
 
-<div id="pdomebjlrp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#pdomebjlrp table {
+    #> data.table 1.15.2 using 8 threads (see ?getDTthreads).  Latest news: r-datatable.com
+
+<div id="pqpymnpeps" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#pqpymnpeps table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-&#10;#pdomebjlrp thead, #pdomebjlrp tbody, #pdomebjlrp tfoot, #pdomebjlrp tr, #pdomebjlrp td, #pdomebjlrp th {
+&#10;#pqpymnpeps thead, #pqpymnpeps tbody, #pqpymnpeps tfoot, #pqpymnpeps tr, #pqpymnpeps td, #pqpymnpeps th {
   border-style: none;
 }
-&#10;#pdomebjlrp p {
+&#10;#pqpymnpeps p {
   margin: 0;
   padding: 0;
 }
-&#10;#pdomebjlrp .gt_table {
+&#10;#pqpymnpeps .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -48,11 +50,11 @@ is a sample of `tickers` across exchanges.
   border-left-width: 2px;
   border-left-color: #D3D3D3;
 }
-&#10;#pdomebjlrp .gt_caption {
+&#10;#pqpymnpeps .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
-&#10;#pdomebjlrp .gt_title {
+&#10;#pqpymnpeps .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -63,7 +65,7 @@ is a sample of `tickers` across exchanges.
   border-bottom-color: #FFFFFF;
   border-bottom-width: 0;
 }
-&#10;#pdomebjlrp .gt_subtitle {
+&#10;#pqpymnpeps .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -74,7 +76,7 @@ is a sample of `tickers` across exchanges.
   border-top-color: #FFFFFF;
   border-top-width: 0;
 }
-&#10;#pdomebjlrp .gt_heading {
+&#10;#pqpymnpeps .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -85,12 +87,12 @@ is a sample of `tickers` across exchanges.
   border-right-width: 1px;
   border-right-color: #D3D3D3;
 }
-&#10;#pdomebjlrp .gt_bottom_border {
+&#10;#pqpymnpeps .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
-&#10;#pdomebjlrp .gt_col_headings {
+&#10;#pqpymnpeps .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -104,7 +106,7 @@ is a sample of `tickers` across exchanges.
   border-right-width: 1px;
   border-right-color: #D3D3D3;
 }
-&#10;#pdomebjlrp .gt_col_heading {
+&#10;#pqpymnpeps .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -123,7 +125,7 @@ is a sample of `tickers` across exchanges.
   padding-right: 5px;
   overflow-x: hidden;
 }
-&#10;#pdomebjlrp .gt_column_spanner_outer {
+&#10;#pqpymnpeps .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -134,13 +136,13 @@ is a sample of `tickers` across exchanges.
   padding-left: 4px;
   padding-right: 4px;
 }
-&#10;#pdomebjlrp .gt_column_spanner_outer:first-child {
+&#10;#pqpymnpeps .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
-&#10;#pdomebjlrp .gt_column_spanner_outer:last-child {
+&#10;#pqpymnpeps .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
-&#10;#pdomebjlrp .gt_column_spanner {
+&#10;#pqpymnpeps .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -151,10 +153,10 @@ is a sample of `tickers` across exchanges.
   display: inline-block;
   width: 100%;
 }
-&#10;#pdomebjlrp .gt_spanner_row {
+&#10;#pqpymnpeps .gt_spanner_row {
   border-bottom-style: hidden;
 }
-&#10;#pdomebjlrp .gt_group_heading {
+&#10;#pqpymnpeps .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -179,7 +181,7 @@ is a sample of `tickers` across exchanges.
   vertical-align: middle;
   text-align: left;
 }
-&#10;#pdomebjlrp .gt_empty_group_heading {
+&#10;#pqpymnpeps .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -193,13 +195,13 @@ is a sample of `tickers` across exchanges.
   border-bottom-color: #D3D3D3;
   vertical-align: middle;
 }
-&#10;#pdomebjlrp .gt_from_md > :first-child {
+&#10;#pqpymnpeps .gt_from_md > :first-child {
   margin-top: 0;
 }
-&#10;#pdomebjlrp .gt_from_md > :last-child {
+&#10;#pqpymnpeps .gt_from_md > :last-child {
   margin-bottom: 0;
 }
-&#10;#pdomebjlrp .gt_row {
+&#10;#pqpymnpeps .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -217,7 +219,7 @@ is a sample of `tickers` across exchanges.
   vertical-align: middle;
   overflow-x: hidden;
 }
-&#10;#pdomebjlrp .gt_stub {
+&#10;#pqpymnpeps .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -229,7 +231,7 @@ is a sample of `tickers` across exchanges.
   padding-left: 5px;
   padding-right: 5px;
 }
-&#10;#pdomebjlrp .gt_stub_row_group {
+&#10;#pqpymnpeps .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -242,13 +244,13 @@ is a sample of `tickers` across exchanges.
   padding-right: 5px;
   vertical-align: top;
 }
-&#10;#pdomebjlrp .gt_row_group_first td {
+&#10;#pqpymnpeps .gt_row_group_first td {
   border-top-width: 2px;
 }
-&#10;#pdomebjlrp .gt_row_group_first th {
+&#10;#pqpymnpeps .gt_row_group_first th {
   border-top-width: 2px;
 }
-&#10;#pdomebjlrp .gt_summary_row {
+&#10;#pqpymnpeps .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -257,14 +259,14 @@ is a sample of `tickers` across exchanges.
   padding-left: 5px;
   padding-right: 5px;
 }
-&#10;#pdomebjlrp .gt_first_summary_row {
+&#10;#pqpymnpeps .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
-&#10;#pdomebjlrp .gt_first_summary_row.thick {
+&#10;#pqpymnpeps .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
-&#10;#pdomebjlrp .gt_last_summary_row {
+&#10;#pqpymnpeps .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -273,7 +275,7 @@ is a sample of `tickers` across exchanges.
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
-&#10;#pdomebjlrp .gt_grand_summary_row {
+&#10;#pqpymnpeps .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -282,7 +284,7 @@ is a sample of `tickers` across exchanges.
   padding-left: 5px;
   padding-right: 5px;
 }
-&#10;#pdomebjlrp .gt_first_grand_summary_row {
+&#10;#pqpymnpeps .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -291,7 +293,7 @@ is a sample of `tickers` across exchanges.
   border-top-width: 6px;
   border-top-color: #D3D3D3;
 }
-&#10;#pdomebjlrp .gt_last_grand_summary_row_top {
+&#10;#pqpymnpeps .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -300,10 +302,10 @@ is a sample of `tickers` across exchanges.
   border-bottom-width: 6px;
   border-bottom-color: #D3D3D3;
 }
-&#10;#pdomebjlrp .gt_striped {
+&#10;#pqpymnpeps .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
-&#10;#pdomebjlrp .gt_table_body {
+&#10;#pqpymnpeps .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -311,7 +313,7 @@ is a sample of `tickers` across exchanges.
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
-&#10;#pdomebjlrp .gt_footnotes {
+&#10;#pqpymnpeps .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -324,7 +326,7 @@ is a sample of `tickers` across exchanges.
   border-right-width: 2px;
   border-right-color: #D3D3D3;
 }
-&#10;#pdomebjlrp .gt_footnote {
+&#10;#pqpymnpeps .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -332,7 +334,7 @@ is a sample of `tickers` across exchanges.
   padding-left: 5px;
   padding-right: 5px;
 }
-&#10;#pdomebjlrp .gt_sourcenotes {
+&#10;#pqpymnpeps .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -345,57 +347,57 @@ is a sample of `tickers` across exchanges.
   border-right-width: 2px;
   border-right-color: #D3D3D3;
 }
-&#10;#pdomebjlrp .gt_sourcenote {
+&#10;#pqpymnpeps .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
   padding-left: 5px;
   padding-right: 5px;
 }
-&#10;#pdomebjlrp .gt_left {
+&#10;#pqpymnpeps .gt_left {
   text-align: left;
 }
-&#10;#pdomebjlrp .gt_center {
+&#10;#pqpymnpeps .gt_center {
   text-align: center;
 }
-&#10;#pdomebjlrp .gt_right {
+&#10;#pqpymnpeps .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-&#10;#pdomebjlrp .gt_font_normal {
+&#10;#pqpymnpeps .gt_font_normal {
   font-weight: normal;
 }
-&#10;#pdomebjlrp .gt_font_bold {
+&#10;#pqpymnpeps .gt_font_bold {
   font-weight: bold;
 }
-&#10;#pdomebjlrp .gt_font_italic {
+&#10;#pqpymnpeps .gt_font_italic {
   font-style: italic;
 }
-&#10;#pdomebjlrp .gt_super {
+&#10;#pqpymnpeps .gt_super {
   font-size: 65%;
 }
-&#10;#pdomebjlrp .gt_footnote_marks {
+&#10;#pqpymnpeps .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
-&#10;#pdomebjlrp .gt_asterisk {
+&#10;#pqpymnpeps .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
-&#10;#pdomebjlrp .gt_indent_1 {
+&#10;#pqpymnpeps .gt_indent_1 {
   text-indent: 5px;
 }
-&#10;#pdomebjlrp .gt_indent_2 {
+&#10;#pqpymnpeps .gt_indent_2 {
   text-indent: 10px;
 }
-&#10;#pdomebjlrp .gt_indent_3 {
+&#10;#pqpymnpeps .gt_indent_3 {
   text-indent: 15px;
 }
-&#10;#pdomebjlrp .gt_indent_4 {
+&#10;#pqpymnpeps .gt_indent_4 {
   text-indent: 20px;
 }
-&#10;#pdomebjlrp .gt_indent_5 {
+&#10;#pqpymnpeps .gt_indent_5 {
   text-indent: 25px;
 }
 </style>
@@ -560,7 +562,7 @@ print(ohlc)
 #> attr(,"class")
 #> [1] "try-error"
 #> attr(,"condition")
-#> <simpleError in (function (..., row.names = NULL, check.rows = FALSE, check.names = TRUE,     fix.empty.names = TRUE, stringsAsFactors = FALSE) {    data.row.names <- if (check.rows && is.null(row.names))         function(current, new, i) {            if (is.character(current))                 new <- as.character(new)            if (is.character(new))                 current <- as.character(current)            if (anyDuplicated(new))                 return(current)            if (is.null(current))                 return(new)            if (all(current == new) || all(current == ""))                 return(new)            stop(gettextf("mismatch of row names in arguments of 'data.frame', item %d",                 i), domain = NA)        }    else function(current, new, i) {        if (is.null(current)) {            if (anyDuplicated(new)) {                warning(gettextf("some row.names duplicated: %s --> row.names NOT used",                   paste(which(duplicated(new)), collapse = ",")),                   domain = NA)                current            }            else new        }        else current    }    object <- as.list(substitute(list(...)))[-1L]    mirn <- missing(row.names)    mrn <- is.null(row.names)    x <- list(...)    n <- length(x)    if (n < 1L) {        if (!mrn) {            if (is.object(row.names) || !is.integer(row.names))                 row.names <- as.character(row.names)            if (anyNA(row.names))                 stop("row names contain missing values")            if (anyDuplicated(row.names))                 stop(gettextf("duplicate row.names: %s", paste(unique(row.names[duplicated(row.names)]),                   collapse = ", ")), domain = NA)        }        else row.names <- integer()        return(structure(list(), names = character(), row.names = row.names,             class = "data.frame"))    }    vnames <- names(x)    if (length(vnames) != n)         vnames <- character(n)    no.vn <- !nzchar(vnames)    vlist <- vnames <- as.list(vnames)    nrows <- ncols <- integer(n)    for (i in seq_len(n)) {        xi <- if (is.character(x[[i]]) || is.list(x[[i]]))             as.data.frame(x[[i]], optional = TRUE, stringsAsFactors = stringsAsFactors)        else as.data.frame(x[[i]], optional = TRUE)        nrows[i] <- .row_names_info(xi)        ncols[i] <- length(xi)        namesi <- names(xi)        if (ncols[i] > 1L) {            if (length(namesi) == 0L)                 namesi <- seq_len(ncols[i])            vnames[[i]] <- if (no.vn[i])                 namesi            else paste(vnames[[i]], namesi, sep = ".")        }        else if (length(namesi)) {            vnames[[i]] <- namesi        }        else if (fix.empty.names && no.vn[[i]]) {            tmpname <- deparse(object[[i]], nlines = 1L)[1L]            if (startsWith(tmpname, "I(") && endsWith(tmpname,                 ")")) {                ntmpn <- nchar(tmpname, "c")                tmpname <- substr(tmpname, 3L, ntmpn - 1L)            }            vnames[[i]] <- tmpname        }        if (mirn && nrows[i] > 0L) {            rowsi <- attr(xi, "row.names")            if (any(nzchar(rowsi)))                 row.names <- data.row.names(row.names, rowsi,                   i)        }        nrows[i] <- abs(nrows[i])        vlist[[i]] <- xi    }    nr <- max(nrows)    for (i in seq_len(n)[nrows < nr]) {        xi <- vlist[[i]]        if (nrows[i] > 0L && (nr%%nrows[i] == 0L)) {            xi <- unclass(xi)            fixed <- TRUE            for (j in seq_along(xi)) {                xi1 <- xi[[j]]                if (is.vector(xi1) || is.factor(xi1))                   xi[[j]] <- rep(xi1, length.out = nr)                else if (is.character(xi1) && inherits(xi1, "AsIs"))                   xi[[j]] <- structure(rep(xi1, length.out = nr),                     class = class(xi1))                else if (inherits(xi1, "Date") || inherits(xi1,                   "POSIXct"))                   xi[[j]] <- rep(xi1, length.out = nr)                else {                  fixed <- FALSE                  break                }            }            if (fixed) {                vlist[[i]] <- xi                next            }        }        stop(gettextf("arguments imply differing number of rows: %s",             paste(unique(nrows), collapse = ", ")), domain = NA)    }    value <- unlist(vlist, recursive = FALSE, use.names = FALSE)    vnames <- as.character(unlist(vnames[ncols > 0L]))    if (fix.empty.names && any(noname <- !nzchar(vnames)))         vnames[noname] <- paste0("Var.", seq_along(vnames))[noname]    if (check.names) {        if (fix.empty.names)             vnames <- make.names(vnames, unique = TRUE)        else {            nz <- nzchar(vnames)            vnames[nz] <- make.names(vnames[nz], unique = TRUE)        }    }    names(value) <- vnames    if (!mrn) {        if (length(row.names) == 1L && nr != 1L) {            if (is.character(row.names))                 row.names <- match(row.names, vnames, 0L)            if (length(row.names) != 1L || row.names < 1L ||                 row.names > length(vnames))                 stop("'row.names' should specify one of the variables")            i <- row.names            row.names <- value[[i]]            value <- value[-i]        }        else if (!is.null(row.names) && length(row.names) !=             nr)             stop("row names supplied are of the wrong length")    }    else if (!is.null(row.names) && length(row.names) != nr) {        warning("row names were found from a short variable and have been discarded")        row.names <- NULL    }    class(value) <- "data.frame"    if (is.null(row.names))         attr(value, "row.names") <- .set_row_names(nr)    else {        if (is.object(row.names) || !is.integer(row.names))             row.names <- as.character(row.names)        if (anyNA(row.names))             stop("row names contain missing values")        if (anyDuplicated(row.names))             stop(gettextf("duplicate row.names: %s", paste(unique(row.names[duplicated(row.names)]),                 collapse = ", ")), domain = NA)        row.names(value) <- row.names    }    value})(code = 71004L, trace = "0b2a93c5f32a460fa2c325a02f053add.115.17111968626404833",     message = "request kline num exceed the limit", data = NULL,     check.names = TRUE, fix.empty.names = TRUE, stringsAsFactors = FALSE): arguments imply differing number of rows: 1, 0>
+#> <simpleError in (function (..., row.names = NULL, check.rows = FALSE, check.names = TRUE,     fix.empty.names = TRUE, stringsAsFactors = FALSE) {    data.row.names <- if (check.rows && is.null(row.names))         function(current, new, i) {            if (is.character(current))                 new <- as.character(new)            if (is.character(new))                 current <- as.character(current)            if (anyDuplicated(new))                 return(current)            if (is.null(current))                 return(new)            if (all(current == new) || all(current == ""))                 return(new)            stop(gettextf("mismatch of row names in arguments of 'data.frame', item %d",                 i), domain = NA)        }    else function(current, new, i) {        if (is.null(current)) {            if (anyDuplicated(new)) {                warning(gettextf("some row.names duplicated: %s --> row.names NOT used",                   paste(which(duplicated(new)), collapse = ",")),                   domain = NA)                current            }            else new        }        else current    }    object <- as.list(substitute(list(...)))[-1L]    mirn <- missing(row.names)    mrn <- is.null(row.names)    x <- list(...)    n <- length(x)    if (n < 1L) {        if (!mrn) {            if (is.object(row.names) || !is.integer(row.names))                 row.names <- as.character(row.names)            if (anyNA(row.names))                 stop("row names contain missing values")            if (anyDuplicated(row.names))                 stop(gettextf("duplicate row.names: %s", paste(unique(row.names[duplicated(row.names)]),                   collapse = ", ")), domain = NA)        }        else row.names <- integer()        return(structure(list(), names = character(), row.names = row.names,             class = "data.frame"))    }    vnames <- names(x)    if (length(vnames) != n)         vnames <- character(n)    no.vn <- !nzchar(vnames)    vlist <- vnames <- as.list(vnames)    nrows <- ncols <- integer(n)    for (i in seq_len(n)) {        xi <- if (is.character(x[[i]]) || is.list(x[[i]]))             as.data.frame(x[[i]], optional = TRUE, stringsAsFactors = stringsAsFactors)        else as.data.frame(x[[i]], optional = TRUE)        nrows[i] <- .row_names_info(xi)        ncols[i] <- length(xi)        namesi <- names(xi)        if (ncols[i] > 1L) {            if (length(namesi) == 0L)                 namesi <- seq_len(ncols[i])            vnames[[i]] <- if (no.vn[i])                 namesi            else paste(vnames[[i]], namesi, sep = ".")        }        else if (length(namesi)) {            vnames[[i]] <- namesi        }        else if (fix.empty.names && no.vn[[i]]) {            tmpname <- deparse(object[[i]], nlines = 1L)[1L]            if (startsWith(tmpname, "I(") && endsWith(tmpname,                 ")")) {                ntmpn <- nchar(tmpname, "c")                tmpname <- substr(tmpname, 3L, ntmpn - 1L)            }            vnames[[i]] <- tmpname        }        if (mirn && nrows[i] > 0L) {            rowsi <- attr(xi, "row.names")            if (any(nzchar(rowsi)))                 row.names <- data.row.names(row.names, rowsi,                   i)        }        nrows[i] <- abs(nrows[i])        vlist[[i]] <- xi    }    nr <- max(nrows)    for (i in seq_len(n)[nrows < nr]) {        xi <- vlist[[i]]        if (nrows[i] > 0L && (nr%%nrows[i] == 0L)) {            xi <- unclass(xi)            fixed <- TRUE            for (j in seq_along(xi)) {                xi1 <- xi[[j]]                if (is.vector(xi1) || is.factor(xi1))                   xi[[j]] <- rep(xi1, length.out = nr)                else if (is.character(xi1) && inherits(xi1, "AsIs"))                   xi[[j]] <- structure(rep(xi1, length.out = nr),                     class = class(xi1))                else if (inherits(xi1, "Date") || inherits(xi1,                   "POSIXct"))                   xi[[j]] <- rep(xi1, length.out = nr)                else {                  fixed <- FALSE                  break                }            }            if (fixed) {                vlist[[i]] <- xi                next            }        }        stop(gettextf("arguments imply differing number of rows: %s",             paste(unique(nrows), collapse = ", ")), domain = NA)    }    value <- unlist(vlist, recursive = FALSE, use.names = FALSE)    vnames <- as.character(unlist(vnames[ncols > 0L]))    if (fix.empty.names && any(noname <- !nzchar(vnames)))         vnames[noname] <- paste0("Var.", seq_along(vnames))[noname]    if (check.names) {        if (fix.empty.names)             vnames <- make.names(vnames, unique = TRUE)        else {            nz <- nzchar(vnames)            vnames[nz] <- make.names(vnames[nz], unique = TRUE)        }    }    names(value) <- vnames    if (!mrn) {        if (length(row.names) == 1L && nr != 1L) {            if (is.character(row.names))                 row.names <- match(row.names, vnames, 0L)            if (length(row.names) != 1L || row.names < 1L ||                 row.names > length(vnames))                 stop("'row.names' should specify one of the variables")            i <- row.names            row.names <- value[[i]]            value <- value[-i]        }        else if (!is.null(row.names) && length(row.names) !=             nr)             stop("row names supplied are of the wrong length")    }    else if (!is.null(row.names) && length(row.names) != nr) {        warning("row names were found from a short variable and have been discarded")        row.names <- NULL    }    class(value) <- "data.frame"    if (is.null(row.names))         attr(value, "row.names") <- .set_row_names(nr)    else {        if (is.object(row.names) || !is.integer(row.names))             row.names <- as.character(row.names)        if (anyNA(row.names))             stop("row names contain missing values")        if (anyDuplicated(row.names))             stop(gettextf("duplicate row.names: %s", paste(unique(row.names[duplicated(row.names)]),                 collapse = ", ")), domain = NA)        row.names(value) <- row.names    }    value})(code = 71004L, trace = "21dd3f25be1345149c0cd97638ba2f8c.106.17112015489450193",     message = "request kline num exceed the limit", data = NULL,     check.names = TRUE, fix.empty.names = TRUE, stringsAsFactors = FALSE): arguments imply differing number of rows: 1, 0>
 ```
 
 #### A workaround
@@ -648,5 +650,5 @@ ohlc <- do.call(
 cat(
   "OHLC has",nrow(ohlc), "rows!"
 )
-#> OHLC has 1999 rows!
+#> OHLC has 2000 rows!
 ```
