@@ -1,0 +1,32 @@
+---
+output: github_document
+always_allow_html:: true
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+<div align="center">
+```{r}
+# 2) create
+# table
+kableExtra::kable_styling(
+  knitr::kable(
+    digits = 2,
+    caption = 'Supported exchanges, markets and intervals.',
+    align = 'lccccc',
+    table.attr = "style='width:100%;'",
+    x = head(mtcars[,1:4]),
+    format = 'html'
+  ),
+  full_width = TRUE,
+  position = 'center'
+)
+```
+</div>

@@ -94,11 +94,11 @@ colnames(DT) <- stringr::str_to_title(
 
 ## 4) present
 ## data in table
-kableExtra::kable_styling(
+kableExtra::kable_styling(htmltable_class = 'align="center"',
   knitr::kable(
     caption = 'Ticker naming across exchanges',
     align = 'lcc',
-    table.attr = "style='width:100% !important;'",
+    table.attr = "style='width:100% !important;'; ",
     x = DT,
     format = 'markdown'
   ),

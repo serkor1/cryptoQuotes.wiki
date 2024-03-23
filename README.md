@@ -1,33 +1,151 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# cryptoQuotes.wiki
-
-<!-- badges: start -->
-<!-- badges: end -->
-
-The goal of cryptoQuotes.wiki is to …
-
-What is special about using `README.Rmd` instead of just `README.md`?
-You can include R chunks like so:
+<div align="center">
 
 ``` r
-summary(cars)
-#>      speed           dist       
-#>  Min.   : 4.0   Min.   :  2.00  
-#>  1st Qu.:12.0   1st Qu.: 26.00  
-#>  Median :15.0   Median : 36.00  
-#>  Mean   :15.4   Mean   : 42.98  
-#>  3rd Qu.:19.0   3rd Qu.: 56.00  
-#>  Max.   :25.0   Max.   :120.00
+# 2) create
+# table
+kableExtra::kable_styling(
+  knitr::kable(
+    digits = 2,
+    caption = 'Supported exchanges, markets and intervals.',
+    align = 'lccccc',
+    table.attr = "style='width:100%;'",
+    x = head(mtcars[,1:4]),
+    format = 'html'
+  ),
+  full_width = TRUE,
+  position = 'center'
+)
 ```
 
-You’ll still need to render `README.Rmd` regularly, to keep `README.md`
-up-to-date.
+<table style="width:100%; color: black; margin-left: auto; margin-right: auto;" class="table">
+<caption>
+Supported exchanges, markets and intervals.
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:left;">
+mpg
+</th>
+<th style="text-align:center;">
+cyl
+</th>
+<th style="text-align:center;">
+disp
+</th>
+<th style="text-align:center;">
+hp
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Mazda RX4
+</td>
+<td style="text-align:left;">
+21.0
+</td>
+<td style="text-align:center;">
+6
+</td>
+<td style="text-align:center;">
+160
+</td>
+<td style="text-align:center;">
+110
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Mazda RX4 Wag
+</td>
+<td style="text-align:left;">
+21.0
+</td>
+<td style="text-align:center;">
+6
+</td>
+<td style="text-align:center;">
+160
+</td>
+<td style="text-align:center;">
+110
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Datsun 710
+</td>
+<td style="text-align:left;">
+22.8
+</td>
+<td style="text-align:center;">
+4
+</td>
+<td style="text-align:center;">
+108
+</td>
+<td style="text-align:center;">
+93
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Hornet 4 Drive
+</td>
+<td style="text-align:left;">
+21.4
+</td>
+<td style="text-align:center;">
+6
+</td>
+<td style="text-align:center;">
+258
+</td>
+<td style="text-align:center;">
+110
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Hornet Sportabout
+</td>
+<td style="text-align:left;">
+18.7
+</td>
+<td style="text-align:center;">
+8
+</td>
+<td style="text-align:center;">
+360
+</td>
+<td style="text-align:center;">
+175
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Valiant
+</td>
+<td style="text-align:left;">
+18.1
+</td>
+<td style="text-align:center;">
+6
+</td>
+<td style="text-align:center;">
+225
+</td>
+<td style="text-align:center;">
+105
+</td>
+</tr>
+</tbody>
+</table>
 
-You can also embed plots, for example:
-
-![](README_files/figure-gfm/pressure-1.png)<!-- -->
-
-In that case, don’t forget to commit and push the resulting figure
-files, so they display on GitHub.
+</div>
