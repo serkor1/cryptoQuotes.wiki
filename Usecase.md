@@ -33,9 +33,6 @@ All the returned objects are `xts`-objects.
 quantmod::chartSeries(
   x = BTC
 )
-#> Registered S3 method overwritten by 'quantmod':
-#>   method            from
-#>   as.zoo.data.frame zoo
 ```
 
 ![](Usecase_files/figure-gfm/unnamed-chunk-3-1.png)<!-- -->
