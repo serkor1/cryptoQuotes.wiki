@@ -20,7 +20,7 @@ kableExtra::kable_styling(
   knitr::kable(
     digits = 2,
     caption = 'Supported exchanges, markets and intervals.',
-    align = 'lccccc',
+    align = 'lccc',
     table.attr = "style='width:100%;'",
     x = head(mtcars[,1:4]),
     format = 'html'
@@ -32,7 +32,7 @@ kableExtra::kable_styling(
 </div>
 
 
-
+<table align = "center">
 ```{r, fig.align='center'}
 # 2) create
 # table
@@ -40,7 +40,7 @@ kableExtra::kable_styling(
   knitr::kable(
     digits = 2,
     caption = 'Supported exchanges, markets and intervals.',
-    align = 'lccccc',
+    align = 'lccc',
     table.attr = "style='width:100%;'",
     x = head(mtcars[,1:4]),
     format = 'html'
@@ -49,3 +49,25 @@ kableExtra::kable_styling(
   position = 'center'
 )
 ```
+</table>
+
+
+
+<table align = "center">
+```{r}
+# 2) create
+# table
+kableExtra::kable_styling(
+  knitr::kable(
+    digits = 2,
+    caption = 'Supported exchanges, markets and intervals.',
+    align = 'lccc',
+    table.attr = "style='width:100%;'",
+    x = head(mtcars[,1:4]),
+    format = 'html'
+  ),
+  full_width = TRUE,
+  position = 'center'
+)
+```
+</table>
