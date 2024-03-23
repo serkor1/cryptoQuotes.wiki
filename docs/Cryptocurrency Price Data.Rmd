@@ -29,8 +29,8 @@ tickers <- lapply(
   exchange,
   function(exchange){
     sample(cryptoQuotes::available_tickers(exchange,futures = FALSE), 5)
-    }
-  )
+  }
+)
 ## 3) set names
 ## and convert to data.frame
 names(tickers) <- exchange; tickers <- as.data.frame(tickers)
@@ -119,16 +119,17 @@ print(ohlc)
 
 #### A workaround
 
-As per version `1.2.1` there is no `error-handling` to prevent this from happening - and even if implemented it wouldn't satisfy the need of thousands of data point. See the following example for a workaround; assume that you need 1440 rows of data that is only available on `Kraken`, then one solution is the following
+As per version `1.3.0` there is no `error-handling` to prevent this from happening - and even if implemented it wouldn't satisfy the need of thousands of data point. See the following example for a workaround; assume that you need 2000 rows of data that is only available on `Binance`, then one solution is the following
 
 ```{r}
 ## 1) generate a sequance
 ## of dates
 dates <- seq(
-  from = as.POSIXct("2024-02-22 13:00:00",tz = "CET"),
-  by = "-1 hour",
-  length.out = 1440
+  from = as.POSIXct(Sys.time(),tz = "CET"),
+  by = "-15 mins",
+  length.out = 2000
 )
+
 
 ## 2) split the sequence
 ## in multiples of 100
@@ -136,14 +137,31 @@ dates <- seq(
 ## to each indices of 100
 idx <- rep(
   x = 1:2,
-  each = 720
+  each = 1000
 )
+
+
 
 ## 3) use the idx to split
 ## the dates into equal parts
-split_dates <- split(
-  x = dates,
-  f = idx
+split_dates <- lapply(
+  split(
+    x = dates,
+    f = idx
+  ),
+  function(x) {
+    
+    # 1) extract date range
+    date_range <- range(x)
+    
+    # 2) round to nearest 15 minutes
+    as.POSIXct(
+      round(as.numeric(date_range) / 900) * 900,
+      origin="1970-01-01"
+      )
+    
+    
+  }
 )
 
 ## 4) collect all all
@@ -153,19 +171,19 @@ ohlc <- lapply(
   X = split_dates,
   FUN = function(dates){
     
-    
     Sys.sleep(1)
     
     cryptoQuotes::get_quote(
-      ticker = "XBTUSDT",
-      source = "kraken",
+      ticker = "BTCUSDT",
+      source = "binance",
       futures = FALSE,
-      interval = "1h",
-      from = min(dates),
-      to   = max(dates)
+      interval = "15m",
+      from = dates[1],
+      to   = dates[2]
     )
     
-  })
+  }
+)
 
 ## 4.1) rbind all
 ## elements

@@ -33,72 +33,72 @@ kraken
 <tbody>
 <tr>
 <td style="text-align:left;">
-AVAXEUR
+REIUSDT
 </td>
 <td style="text-align:center;">
-SCLP-USDT
+GRT-KCS
 </td>
 <td style="text-align:center;">
-SUPER_USDT
+FUFU_USDT
 </td>
 <td style="text-align:center;">
-RPLUSD
+ADAUSDT
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-BELTRY
+ADABTC
 </td>
 <td style="text-align:center;">
-TADA-USDT
+NOIA-USDT
 </td>
 <td style="text-align:center;">
-UTED_USDT
+STC_USDT
 </td>
 <td style="text-align:center;">
-STRKEUR
+RAREUSD
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-GALTRY
+MANATRY
 </td>
 <td style="text-align:center;">
-NXRA-ETH
+TLOS-BTC
 </td>
 <td style="text-align:center;">
-ZAM_USDT
+BBT_USDT
 </td>
 <td style="text-align:center;">
-SUSHIUSD
+ADAETH
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-RDNTTUSD
+PDABTC
 </td>
 <td style="text-align:center;">
-PMG-USDT
+EOS-BTC
 </td>
 <td style="text-align:center;">
-LED_USDT
+LTC_USDC
 </td>
 <td style="text-align:center;">
-COMPXBT
+QTUMEUR
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-XTZBTC
+XNOBTC
 </td>
 <td style="text-align:center;">
-MNT-USDT
+TT-USDT
 </td>
 <td style="text-align:center;">
-AGC_USDT
+SOLVE_USDT
 </td>
 <td style="text-align:center;">
-BALXBT
+SRMUSD
 </td>
 </tr>
 </tbody>
@@ -215,51 +215,36 @@ ohlc <- try(
     to   = Sys.Date()
   )
 )
+#> Error in (function (..., row.names = NULL, check.rows = FALSE, check.names = TRUE,  : 
+#>   arguments imply differing number of rows: 1, 0
 
 ## 2) print the
 ## error
 print(ohlc)
-#> Warning: object timezone ('Europe/Copenhagen') is different from system timezone ('')
-#>                         open     high      low    close    volume
-#> 2023-09-04 02:00:00 25971.20 26108.01 25631.22 25826.03 134436276
-#> 2023-09-05 02:00:00 25826.03 25904.06 25568.17 25792.11 126890724
-#> 2023-09-06 02:00:00 25792.11 26034.97 25376.74 25759.95 201772211
-#> 2023-09-07 02:00:00 25759.95 26433.40 25615.99 26253.89 218895965
-#> 2023-09-08 02:00:00 26253.90 26443.70 25656.78 25910.50 149324933
-#> 2023-09-09 02:00:00 25910.50 25945.08 25798.96 25901.60  46985171
-#> 2023-09-10 02:00:00 25901.60 26029.71 25587.00 25841.60  77340258
-#> 2023-09-11 02:00:00 25843.52 25900.67 24909.95 25162.53 227218243
-#> 2023-09-12 02:00:00 25162.53 26559.98 25131.48 25840.09 356757314
-#> 2023-09-13 02:00:00 25840.08 26404.01 25764.18 26222.00 220277080
-#>                 ...                                              
-#> 2024-03-12 01:00:00 72078.11 72999.98 68649.22 71453.41 981279640
-#> 2024-03-13 01:00:00 71452.01 73638.95 71333.31 73072.41 867091907
-#> 2024-03-14 01:00:00 73072.40 73777.13 68605.19 71388.93 692015783
-#> 2024-03-15 01:00:00 71396.01 72419.68 65623.05 69491.06 705498532
-#> 2024-03-16 01:00:00 69491.04 70042.99 64788.00 65301.39 348155383
-#> 2024-03-17 01:00:00 65301.40 68900.72 64536.48 68393.48 436687636
-#> 2024-03-18 01:00:00 68401.84 68956.00 66570.32 67609.99 488684005
-#> 2024-03-19 01:00:00 67610.00 68121.09 61556.01 61938.36 962574414
-#> 2024-03-20 01:00:00 61937.40 68100.01 60786.74 67840.52 680929377
-#> 2024-03-21 01:00:00 67840.52 68229.32 64533.45 65501.27 497488800
+#> [1] "Error in (function (..., row.names = NULL, check.rows = FALSE, check.names = TRUE,  : \n  arguments imply differing number of rows: 1, 0\n"
+#> attr(,"class")
+#> [1] "try-error"
+#> attr(,"condition")
+#> <simpleError in (function (..., row.names = NULL, check.rows = FALSE, check.names = TRUE,     fix.empty.names = TRUE, stringsAsFactors = FALSE) {    data.row.names <- if (check.rows && is.null(row.names))         function(current, new, i) {            if (is.character(current))                 new <- as.character(new)            if (is.character(new))                 current <- as.character(current)            if (anyDuplicated(new))                 return(current)            if (is.null(current))                 return(new)            if (all(current == new) || all(current == ""))                 return(new)            stop(gettextf("mismatch of row names in arguments of 'data.frame', item %d",                 i), domain = NA)        }    else function(current, new, i) {        if (is.null(current)) {            if (anyDuplicated(new)) {                warning(gettextf("some row.names duplicated: %s --> row.names NOT used",                   paste(which(duplicated(new)), collapse = ",")),                   domain = NA)                current            }            else new        }        else current    }    object <- as.list(substitute(list(...)))[-1L]    mirn <- missing(row.names)    mrn <- is.null(row.names)    x <- list(...)    n <- length(x)    if (n < 1L) {        if (!mrn) {            if (is.object(row.names) || !is.integer(row.names))                 row.names <- as.character(row.names)            if (anyNA(row.names))                 stop("row names contain missing values")            if (anyDuplicated(row.names))                 stop(gettextf("duplicate row.names: %s", paste(unique(row.names[duplicated(row.names)]),                   collapse = ", ")), domain = NA)        }        else row.names <- integer()        return(structure(list(), names = character(), row.names = row.names,             class = "data.frame"))    }    vnames <- names(x)    if (length(vnames) != n)         vnames <- character(n)    no.vn <- !nzchar(vnames)    vlist <- vnames <- as.list(vnames)    nrows <- ncols <- integer(n)    for (i in seq_len(n)) {        xi <- if (is.character(x[[i]]) || is.list(x[[i]]))             as.data.frame(x[[i]], optional = TRUE, stringsAsFactors = stringsAsFactors)        else as.data.frame(x[[i]], optional = TRUE)        nrows[i] <- .row_names_info(xi)        ncols[i] <- length(xi)        namesi <- names(xi)        if (ncols[i] > 1L) {            if (length(namesi) == 0L)                 namesi <- seq_len(ncols[i])            vnames[[i]] <- if (no.vn[i])                 namesi            else paste(vnames[[i]], namesi, sep = ".")        }        else if (length(namesi)) {            vnames[[i]] <- namesi        }        else if (fix.empty.names && no.vn[[i]]) {            tmpname <- deparse(object[[i]], nlines = 1L)[1L]            if (startsWith(tmpname, "I(") && endsWith(tmpname,                 ")")) {                ntmpn <- nchar(tmpname, "c")                tmpname <- substr(tmpname, 3L, ntmpn - 1L)            }            vnames[[i]] <- tmpname        }        if (mirn && nrows[i] > 0L) {            rowsi <- attr(xi, "row.names")            if (any(nzchar(rowsi)))                 row.names <- data.row.names(row.names, rowsi,                   i)        }        nrows[i] <- abs(nrows[i])        vlist[[i]] <- xi    }    nr <- max(nrows)    for (i in seq_len(n)[nrows < nr]) {        xi <- vlist[[i]]        if (nrows[i] > 0L && (nr%%nrows[i] == 0L)) {            xi <- unclass(xi)            fixed <- TRUE            for (j in seq_along(xi)) {                xi1 <- xi[[j]]                if (is.vector(xi1) || is.factor(xi1))                   xi[[j]] <- rep(xi1, length.out = nr)                else if (is.character(xi1) && inherits(xi1, "AsIs"))                   xi[[j]] <- structure(rep(xi1, length.out = nr),                     class = class(xi1))                else if (inherits(xi1, "Date") || inherits(xi1,                   "POSIXct"))                   xi[[j]] <- rep(xi1, length.out = nr)                else {                  fixed <- FALSE                  break                }            }            if (fixed) {                vlist[[i]] <- xi                next            }        }        stop(gettextf("arguments imply differing number of rows: %s",             paste(unique(nrows), collapse = ", ")), domain = NA)    }    value <- unlist(vlist, recursive = FALSE, use.names = FALSE)    vnames <- as.character(unlist(vnames[ncols > 0L]))    if (fix.empty.names && any(noname <- !nzchar(vnames)))         vnames[noname] <- paste0("Var.", seq_along(vnames))[noname]    if (check.names) {        if (fix.empty.names)             vnames <- make.names(vnames, unique = TRUE)        else {            nz <- nzchar(vnames)            vnames[nz] <- make.names(vnames[nz], unique = TRUE)        }    }    names(value) <- vnames    if (!mrn) {        if (length(row.names) == 1L && nr != 1L) {            if (is.character(row.names))                 row.names <- match(row.names, vnames, 0L)            if (length(row.names) != 1L || row.names < 1L ||                 row.names > length(vnames))                 stop("'row.names' should specify one of the variables")            i <- row.names            row.names <- value[[i]]            value <- value[-i]        }        else if (!is.null(row.names) && length(row.names) !=             nr)             stop("row names supplied are of the wrong length")    }    else if (!is.null(row.names) && length(row.names) != nr) {        warning("row names were found from a short variable and have been discarded")        row.names <- NULL    }    class(value) <- "data.frame"    if (is.null(row.names))         attr(value, "row.names") <- .set_row_names(nr)    else {        if (is.object(row.names) || !is.integer(row.names))             row.names <- as.character(row.names)        if (anyNA(row.names))             stop("row names contain missing values")        if (anyDuplicated(row.names))             stop(gettextf("duplicate row.names: %s", paste(unique(row.names[duplicated(row.names)]),                 collapse = ", ")), domain = NA)        row.names(value) <- row.names    }    value})(code = 71004L, trace = "21dd3f25be1345149c0cd97638ba2f8c.112.17111532453003055",     message = "request kline num exceed the limit", data = NULL,     check.names = TRUE, fix.empty.names = TRUE, stringsAsFactors = FALSE): arguments imply differing number of rows: 1, 0>
 ```
 
 #### A workaround
 
-As per version `1.2.1` there is no `error-handling` to prevent this from
+As per version `1.3.0` there is no `error-handling` to prevent this from
 happening - and even if implemented it wouldn’t satisfy the need of
 thousands of data point. See the following example for a workaround;
-assume that you need 1440 rows of data that is only available on
-`Kraken`, then one solution is the following
+assume that you need 2000 rows of data that is only available on
+`Binance`, then one solution is the following
 
 ``` r
 ## 1) generate a sequance
 ## of dates
 dates <- seq(
-  from = as.POSIXct("2024-02-22 13:00:00",tz = "CET"),
-  by = "-1 hour",
-  length.out = 1440
+  from = as.POSIXct(Sys.time(),tz = "CET"),
+  by = "-15 mins",
+  length.out = 2000
 )
+
 
 ## 2) split the sequence
 ## in multiples of 100
@@ -267,14 +252,31 @@ dates <- seq(
 ## to each indices of 100
 idx <- rep(
   x = 1:2,
-  each = 720
+  each = 1000
 )
+
+
 
 ## 3) use the idx to split
 ## the dates into equal parts
-split_dates <- split(
-  x = dates,
-  f = idx
+split_dates <- lapply(
+  split(
+    x = dates,
+    f = idx
+  ),
+  function(x) {
+    
+    # 1) extract date range
+    date_range <- range(x)
+    
+    # 2) round to nearest 15 minutes
+    as.POSIXct(
+      round(as.numeric(date_range) / 900) * 900,
+      origin="1970-01-01"
+      )
+    
+    
+  }
 )
 
 ## 4) collect all all
@@ -284,19 +286,19 @@ ohlc <- lapply(
   X = split_dates,
   FUN = function(dates){
     
-    
     Sys.sleep(1)
     
     cryptoQuotes::get_quote(
-      ticker = "XBTUSDT",
-      source = "kraken",
+      ticker = "BTCUSDT",
+      source = "binance",
       futures = FALSE,
-      interval = "1h",
-      from = min(dates),
-      to   = max(dates)
+      interval = "15m",
+      from = dates[1],
+      to   = dates[2]
     )
     
-  })
+  }
+)
 
 ## 4.1) rbind all
 ## elements
@@ -311,5 +313,5 @@ ohlc <- do.call(
 cat(
   "OHLC has",nrow(ohlc), "rows!"
 )
-#> OHLC has 13 rows!
+#> OHLC has 2000 rows!
 ```

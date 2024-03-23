@@ -15,7 +15,7 @@ experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](h
 
 > This `wiki` covers the details about the `source`-code, that is deemed
 > unfit for `pkgdown` and `vignettes`. For general use of the
-> `cryptoQuotes`-package please \> refer to the general documentation on
+> `cryptoQuotes`-package please refer to the general documentation on
 > [pkgdown](https://serkor1.github.io/cryptoQuotes/) or the `vignettes`
 > by running `vignette(package = "cryptoQuotes")`.
 
