@@ -56,7 +56,7 @@ tickers <- data.table::rbindlist(
 
 ```
 
-<div align="center">
+<table align="center">
 ```{r,echo=FALSE}
 library(data.table)
 DT <- tickers[
