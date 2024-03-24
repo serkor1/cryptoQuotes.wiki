@@ -6,8 +6,7 @@ always_allow_html:: true
 <style>
 /* Ensure all gt tables are full width */
 .gt_table {
-  width: 100% !important;
-  table-layout: fixed;
+  min-width:  100% !important; table-layout: fixed;display: table;
 }
 
 /* Optional: Ensure table content does not overflow */
