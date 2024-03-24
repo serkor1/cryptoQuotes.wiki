@@ -111,6 +111,17 @@ table_node <- xml2::xml_find_all(fisk, "//table")
  htmltools::HTML(as.character(table_node))
 ```
 
+```{r}
+
+# Setting the style attribute directly to apply CSS. For example, to center the table and apply additional styles
+xml2::xml_set_attr(table_node, "style", "margin-left: auto; margin-right: auto; border: 1px solid black; display: table; width = '100%';")
+
+# Convert the XML/HTML object back to a character string and use it as intended
+html_string <- htmltools::HTML(as.character(table_node))
+htmltools::HTML(as.character(html_string))
+```
+
+
 > NOTE: style="min-width:  100% !important; table-layout: fixed;display: table;
 > Works
 
@@ -137,7 +148,6 @@ DT <- xml2::xml_find_all(xml2::read_html(DT), "//table")
 xml2::xml_set_attr(
   DT, attr = "style", value = "min-width:  100% !important; table-layout: fixed;display: table;"
 )
-
 htmltools::HTML(
   text = as.character(DT)
 )
@@ -151,6 +161,9 @@ DT <- gt::gt(
     columns = c("mpg", "cyl")
   ) |> gt::tab_options(
     table.align = "center",table.width = gt::pct(100)
+  ) |> gt::tab_style(
+    style = "sdsadsadsadsadsadaasd",
+    locations = gt::cells_body()
   )
 
 DT <- gt::as_raw_html(
