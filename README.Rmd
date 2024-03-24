@@ -85,14 +85,20 @@ table_node <- xml2::xml_find_all(fisk, "//table")
 
 
 ```{r}
-DT <- gt::as_raw_html(
-  data = gt::gt(
+DT <- gt::gt(
     head(mtcars[,1:4])
-  ),inline_css = FALSE
+  ) |> gt::tab_spanner(
+    label = "Tabspanner",
+    columns = c("mpg", "cyl")
+  )
+
+DT <- gt::as_raw_html(
+  data = DT,
+  inline_css = TRUE
 )
 
 htmltools::HTML(
-  text = as.character(xml2::xml_find_all(fisk, "//table"))
+  text = as.character(xml2::xml_find_all(xml2::read_html(DT), "//table"))
 )
 ```
 
