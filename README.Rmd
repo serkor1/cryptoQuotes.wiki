@@ -5,12 +5,13 @@ always_allow_html:: true
 
 <style>
 /* Ensure all gt tables are full width */
-.table {
-  min-width:  100% !important; table-layout: fixed;display: table;
+.markdown-body table {
+  width:  100% !important; 
+  max-width: 100% !important
 }
 
 /* Optional: Ensure table content does not overflow */
-.table td, .table th {
+.markdown-body table td, .markdown-body table th {
   word-wrap: break-word;
   overflow-wrap: break-word;
 }
