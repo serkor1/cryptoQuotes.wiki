@@ -57,7 +57,7 @@ kableExtra::kable_styling(
 ```{r}
 # 2) create
 # table
-kableExtra::kable_styling(
+test <- kableExtra::kable_styling(
   knitr::kable(
     digits = 2,
     caption = 'Supported exchanges, markets and intervals.',
@@ -71,6 +71,16 @@ kableExtra::kable_styling(
 )
 ```
 </table>
+
+```{r}
+fisk <- xml2::read_html(htmltools::HTML(test))
+
+table_node <- xml2::xml_find_all(fisk, "//table")
+
+ xml2::xml_set_attr(table_node,attr = "align",value = "center")
+ 
+ htmltools::HTML(as.character(table_node))
+```
 
 
 
