@@ -82,7 +82,8 @@ table_node <- xml2::xml_find_all(fisk, "//table")
  htmltools::HTML(as.character(table_node))
 ```
 
-
+> NOTE: style="min-width:  100% !important; table-layout: fixed;display: table;
+> Works
 
 ```{r}
 DT <- gt::gt(
@@ -99,8 +100,14 @@ DT <- gt::as_raw_html(
   inline_css = TRUE
 )
 
+DT <- xml2::xml_find_all(xml2::read_html(DT), "//table")
+
+xml2::xml_set_attr(
+  DT, attr = "style", value = "min-width:  100% !important; table-layout: fixed;display: table;"
+)
+
 htmltools::HTML(
-  text = as.character(xml2::xml_find_all(xml2::read_html(DT), "//table"))
+  text = as.character(DT)
 )
 ```
 
