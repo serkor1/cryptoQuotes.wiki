@@ -3,7 +3,7 @@ output: github_document
 always_allow_html:: true
 ---
 
-
+```{css, echo=FALSE}
 <style>
 /* Ensure all gt tables are full width */
 html .table {
@@ -28,6 +28,8 @@ html .markdown-body table {
   max-width: 100% !important
 }
 </style>
+```
+
 
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
@@ -120,6 +122,9 @@ DT <- gt::gt(
     columns = c("mpg", "cyl")
   ) |> gt::tab_options(
     table.align = "center",table.width = gt::pct(100)
+  ) |>
+  cols_align(
+    align = "left"
   )
 
 DT <- gt::as_raw_html(
