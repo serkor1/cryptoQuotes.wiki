@@ -71,3 +71,12 @@ kableExtra::kable_styling(
 )
 ```
 </table>
+
+
+
+```{r,results='asis'}
+gt::gt(
+  data = head(mtcars[,1:4])
+)
+```
+
