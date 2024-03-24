@@ -3,6 +3,7 @@ output: github_document
 always_allow_html:: true
 ---
 
+
 <style>
 /* Ensure all gt tables are full width */
 .table {
@@ -15,6 +16,16 @@ always_allow_html:: true
 .table td, table th {
   word-wrap: break-word;
   overflow-wrap: break-word;
+}
+</style>
+
+
+<style>
+/* Ensure all gt tables are full width */
+.markdown-body table {
+  display: table !important;
+  width:  100% !important; 
+  max-width: 100% !important
 }
 </style>
 
