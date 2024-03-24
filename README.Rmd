@@ -6,6 +6,7 @@ always_allow_html:: true
 <style>
 /* Ensure all gt tables are full width */
 .table {
+  display: table !important;
   width:  100% !important; 
   max-width: 100% !important
 }
