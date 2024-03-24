@@ -3,6 +3,21 @@ output: github_document
 always_allow_html:: true
 ---
 
+<style>
+/* Ensure all gt tables are full width */
+.gt_table {
+  width: 100% !important;
+  table-layout: fixed;
+}
+
+/* Optional: Ensure table content does not overflow */
+.gt_table td, .gt_table th {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+</style>
+
+
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
 ```{r, include = FALSE}
@@ -85,7 +100,7 @@ table_node <- xml2::xml_find_all(fisk, "//table")
 > NOTE: style="min-width:  100% !important; table-layout: fixed;display: table;
 > Works
 
-```{r}
+```{r, eval=FALSE}
 DT <- gt::gt(
     head(mtcars[,1:4])
   ) |> gt::tab_spanner(
