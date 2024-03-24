@@ -125,7 +125,7 @@ htmltools::HTML(as.character(html_string))
 > NOTE: style="min-width:  100% !important; table-layout: fixed;display: table;
 > Works
 
-```{r, eval=FALSE}
+```{r, eval=TRUE}
 DT <- gt::gt(
     head(mtcars[,1:4])
   ) |> gt::tab_spanner(
@@ -134,7 +134,7 @@ DT <- gt::gt(
   ) |> gt::tab_options(
     table.align = "center",table.width = gt::pct(100)
   ) |>
-  cols_align(
+  gt::cols_align(
     align = "left"
   )
 
