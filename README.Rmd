@@ -105,6 +105,27 @@ htmltools::HTML(
 ```
 
 ```{r}
+DT <- gt::gt(
+    head(mtcars[,1:4])
+  ) |> gt::tab_spanner(
+    label = "Tabspanner",
+    columns = c("mpg", "cyl")
+  ) |> gt::tab_options(
+    table.align = "center",table.width = gt::pct(100)
+  )
+
+DT <- gt::as_raw_html(
+  data = DT,
+  inline_css = TRUE
+)
+
+htmltools::HTML(
+  text = as.character(DT)
+)
+```
+
+
+```{r}
 gt::fmt_markdown(
   gt::gt(
   data = head(mtcars[,1:4])
