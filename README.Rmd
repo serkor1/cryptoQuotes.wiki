@@ -80,3 +80,15 @@ gt::gt(
 )
 ```
 
+
+```{r}
+gt::as_latex(
+  gt::gt(head(mtcars[,1:4]))
+)
+```
+
+```{r}
+gt::as_rtf(
+  gt::gt(head(mtcars[,1:4]))
+)
+```
