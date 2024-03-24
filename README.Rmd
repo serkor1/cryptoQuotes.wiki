@@ -84,9 +84,11 @@ table_node <- xml2::xml_find_all(fisk, "//table")
 
 
 
-```{r,results='asis'}
-gt::gt(
-  data = head(mtcars[,1:4])
+```{r}
+gt::as_raw_html(
+  data = gt::gt(
+    head(mtcars[,1:4])
+  ),inline_css = FALSE
 )
 ```
 
