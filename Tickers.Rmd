@@ -1,0 +1,204 @@
+---
+output: github_document
+always_allow_html: true
+---
+
+```{r, include = FALSE}
+# options
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  message = FALSE,
+  warning = FALSE,
+  echo = FALSE
+)
+
+# libraries
+library(data.table)
+library(stringr)
+```
+
+
+```{r Available Tickers, echo=FALSE}
+## 1) List all available
+## tickers by exchange
+available_exchanges <- cryptoQuotes::available_exchanges(
+  type = "ohlc"
+)
+
+## 2) Load all tickers
+## by exchange
+available_tickers <- lapply(
+  X = available_exchanges,
+  function(exchange) {
+    rbind(
+      data.table(
+        ticker = cryptoQuotes::available_tickers(
+          source = exchange,
+          futures = TRUE
+        ),
+        market = "futures",
+        exchange = exchange
+      ),
+      data.table(
+        ticker = cryptoQuotes::available_tickers(
+          source = exchange,
+          futures = FALSE
+        ),
+        market = "spot",
+        exchange = exchange
+      )
+    )
+  } 
+)
+```
+
+## Available tickers
+
+The number of available tickers is a moving target as various cryptocurrencies get listed and delisted from the various exchanges. This library focuses on active cryptourrencies, and as per `r Sys.Date()` there are `r nrow(rbindlist(available_tickers))` available tickers. Below is a breakdown on the per exchange and market available tickers, 
+
+
+<div align="center">
+```{r}
+## 1) Summarise number of 
+## tickers
+all_tickers <- rbindlist(
+  available_tickers
+)
+
+## 1.1) Count by
+## exchange and market
+all_tickers <- all_tickers[
+  ,
+  .(
+    tickers = .N
+  )
+  ,
+  by = .(
+    exchange,
+    market
+  )
+]
+
+## 2) dcast data and sort
+## alphabetically
+all_tickers <- dcast(
+  data = all_tickers,
+  formula = exchange ~ market,
+  value.var = 'tickers'
+)[order(exchange)]
+
+## 3) String to title
+## for all relevant parts
+all_tickers[
+  ,
+  exchange := str_to_title(
+    exchange
+  )
+  ,
+]
+
+colnames(all_tickers) <- str_to_title(
+  colnames(all_tickers)
+)
+
+
+## 4) present table
+## for as is
+kableExtra::kable_styling(
+  knitr::kable(
+    digits = 0,
+    caption = 'Available tickers by exchange and markets',
+    align = 'lcc',
+    table.attr = "style='width:100%;'",
+    x = all_tickers,
+    format = 'html'
+  ),
+  full_width = TRUE,
+  position = 'center'
+)
+```
+</div>
+
+## Ticker naming convention
+
+Different `exchanges`, different `ticker` naming convenction - mostly. The `tickers` have not been streamlined across `exchanges`, as there is no specific pattern and/or algorithm for the naming of the tickers. Below is a sample of `tickers` across exchanges for the cryptocurrency `ATOM`,
+
+<div align="center">
+```{r}
+## 1) Summarise number of 
+## tickers
+all_tickers <- rbindlist(
+  available_tickers
+)
+
+## 2) Locate specific ticker
+## using grep
+specific_ticker <- all_tickers[
+  grepl(
+    pattern = "atom.?usdt?",
+    x       = ticker,
+    ignore.case = TRUE
+  )
+]
+
+## 3) Collapse all available
+## tickers by market and exchange
+specific_ticker <- specific_ticker[
+  ,
+  .(
+    ticker = paste(
+      ticker,
+      collapse = ", "
+    )
+  )
+  ,
+  by = .(
+    market,
+    exchange
+  )
+]
+
+
+## 2) dcast data and sort
+## alphabetically
+specific_ticker <- dcast(
+  data = specific_ticker,
+  formula = exchange ~ market,
+  value.var = 'ticker'
+)[order(exchange)]
+
+## 3) String to title
+## for all relevant parts
+specific_ticker[
+  ,
+  exchange := str_to_title(
+    exchange
+  )
+  ,
+]
+
+colnames(specific_ticker) <- str_to_title(
+  colnames(specific_ticker)
+)
+
+
+## 4) present table
+## for as is
+kableExtra::kable_styling(
+  knitr::kable(
+    digits = 0,
+    caption = 'Naming convention across Exchange and Market',
+    align = 'lcc',
+    x = specific_ticker,
+    format = 'html'
+  ),
+  full_width = TRUE,
+  position = 'center'
+)
+```
+</div>
+
+Although it could possible to map a set of `tickers` to the actual required `tickers` this would be hard to debug, and harder to maintain as the ecosystem evolves.
+
+> **Note:** If you believe you have a good and reliable solution, feel free to make a pull-request!
