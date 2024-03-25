@@ -51,19 +51,20 @@ available_exchanges <- data.table(
 ## 2) create table
 ## with exchanges and
 ## documentation
-kableExtra::kable_styling(
-  knitr::kable(
-    digits = 0,
-    caption = 'Available Exchanges and API-documentation',
-    align = 'lcc',
-    table.attr = "style='width:100%;'",
-    x = available_exchanges,
-    escape = FALSE,
-    format = 'markdown'
-  ),
-  full_width = TRUE,
-  position = 'center'
-)
+# kableExtra::kable_styling(
+#   knitr::kable(
+#     digits = 0,
+#     caption = 'Available Exchanges and API-documentation',
+#     align = 'lcc',
+#     table.attr = "style='width:100%;'",
+#     x = available_exchanges,
+#     escape = FALSE,
+#     format = 'markdown'
+#   ),
+#   full_width = TRUE,
+#   position = 'center'
+# )
+gt::fmt_markdown(gt::gt(available_exchanges))
 ```
 </div>
 
@@ -141,5 +142,4 @@ kableExtra::kable_styling(
 
 Some exchanges are subject to regulations, and region specific restrictions. It is not
 possible to access to market data using Binance for, for example, US residents. This restriction can easily be mitigated by using a VPN connection. It is recommended, however, to use exchanges that comply with these regulations and restrictions where applicable. It is possible to access US based exchanges available in the library like Kraken, from the US.
-
 
