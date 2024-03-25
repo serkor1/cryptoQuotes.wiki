@@ -32,19 +32,19 @@ The currently supported exchanges and their respective `API`-documentation are g
 available_exchanges <- data.table(
   exchange = c("Binance", "Bitmart","Bybit", "Kraken", "Kucoin"),
   spot     = c(
-    "(https://binance-docs.github.io/apidocs/spot/en/)",
-    "(https://developer-pro.bitmart.com/en/spot/)",
-    "(https://bybit-exchange.github.io/docs/v5/intro)",
-    "(https://docs.kraken.com/rest/)",
-    "(https://www.kucoin.com/docs/)"
+    "[https://binance-docs.github.io/apidocs/spot/en/](https://binance-docs.github.io/apidocs/spot/en/)",
+    "[https://developer-pro.bitmart.com/en/spot/](https://developer-pro.bitmart.com/en/spot/)",
+    "[https://bybit-exchange.github.io/docs/v5/intro](https://bybit-exchange.github.io/docs/v5/intro)",
+    "[https://docs.kraken.com/rest/](https://docs.kraken.com/rest/)",
+    "[https://www.kucoin.com/docs/](https://www.kucoin.com/docs/)"
     
   ),
   futures = c(
-    "(https://binance-docs.github.io/apidocs/futures/en/)",
-    "(https://developer-pro.bitmart.com/en/futures/)",
-    "(https://bybit-exchange.github.io/docs/v5/intro)",
-    "(https://docs.futures.kraken.com/#introduction)",
-    "(https://www.kucoin.com/docs/)"
+    "[https://binance-docs.github.io/apidocs/futures/en/](https://binance-docs.github.io/apidocs/futures/en/)",
+    "[https://developer-pro.bitmart.com/en/futures/)](https://developer-pro.bitmart.com/en/futures/)",
+    "[https://bybit-exchange.github.io/docs/v5/intro](https://bybit-exchange.github.io/docs/v5/intro)",
+    "[https://docs.futures.kraken.com/#introduction](https://docs.futures.kraken.com/#introduction)",
+    "[https://www.kucoin.com/docs/](https://www.kucoin.com/docs/)"
   )
 )
 
@@ -70,6 +70,7 @@ kableExtra::kable_styling(
 
 The publicly available market data endpoints from the various exchanges varies in quality, documentation and availability. Below is a table of exchanges by enpoint,
 
+<div align="center">
 ```{r}
 ## 1) list all available
 ## exchanges and the links
@@ -133,7 +134,7 @@ kableExtra::kable_styling(
   position = 'center'
 )
 ```
-
+</div>
 
 ## Restrictions
 

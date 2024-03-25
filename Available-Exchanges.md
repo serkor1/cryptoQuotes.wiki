@@ -31,10 +31,10 @@ futures
 Binance
 </td>
 <td style="text-align:center;">
-(<https://binance-docs.github.io/apidocs/spot/en/>)
+\[<https://binance-docs.github.io/apidocs/spot/en/>\]
 </td>
 <td style="text-align:center;">
-(<https://binance-docs.github.io/apidocs/futures/en/>)
+<https://binance-docs.github.io/apidocs/spot/en/>)\|\[ht
 </td>
 </tr>
 <tr>
@@ -42,10 +42,7 @@ Binance
 Bitmart
 </td>
 <td style="text-align:center;">
-(<https://developer-pro.bitmart.com/en/spot/>)
-</td>
-<td style="text-align:center;">
-(<https://developer-pro.bitmart.com/en/futures/>)
+[https://developer-pro.bitmart.com/en/spot/](http%20%3C/td%3E%20%3Ctd%20style=%22text-align:center;%22%3E%20://developer-pro.bitmart.com/en/spot/)\|\[<https://deve>
 </td>
 </tr>
 <tr>
@@ -53,10 +50,10 @@ Bitmart
 Bybit
 </td>
 <td style="text-align:center;">
-(<https://bybit-exchange.github.io/docs/v5/intro>)
+\[<https://bybit-exchange.github.io/docs/v5/intro>\](
 </td>
 <td style="text-align:center;">
-(<https://bybit-exchange.github.io/docs/v5/intro>)
+ttps://bybit-exchange.github.io/docs/v5/intro)\|\[http
 </td>
 </tr>
 <tr>
@@ -64,10 +61,7 @@ Bybit
 Kraken
 </td>
 <td style="text-align:center;">
-(<https://docs.kraken.com/rest/>)
-</td>
-<td style="text-align:center;">
-(<https://docs.futures.kraken.com/#introduction>)
+[https://docs.kraken.com/rest/](https://docs.krak%20%3C/td%3E%20%3Ctd%20style=%22text-align:center;%22%3E%20n.com/rest/)\|\[<https://docs.futures.kraken.com/#intro>
 </td>
 </tr>
 <tr>
@@ -75,10 +69,7 @@ Kraken
 Kucoin
 </td>
 <td style="text-align:center;">
-(<https://www.kucoin.com/docs/>)
-</td>
-<td style="text-align:center;">
-(<https://www.kucoin.com/docs/>)
+[https://www.kucoin.com/docs/](https://www.kucoin%20%3C/td%3E%20%3Ctd%20style=%22text-align:center;%22%3E%20com/docs/)\|\[<https://www.kucoin.com/docs/>\](<https://ww>
 </td>
 </tr>
 </tbody>
@@ -91,6 +82,8 @@ Kucoin
 The publicly available market data endpoints from the various exchanges
 varies in quality, documentation and availability. Below is a table of
 exchanges by enpoint,
+
+<div align="center">
 
 <table class="table" style="color: black; margin-left: auto; margin-right: auto;">
 <caption>
@@ -221,6 +214,8 @@ Funding Rate
 </tr>
 </tbody>
 </table>
+
+</div>
 
 ## Restrictions
 
