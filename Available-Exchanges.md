@@ -15,13 +15,13 @@ Available Exchanges and API-documentation
 <thead>
 <tr>
 <th style="text-align:left;">
-exchange
+Exchange
 </th>
 <th style="text-align:center;">
-spot
+Spot
 </th>
 <th style="text-align:center;">
-futures
+Futures
 </th>
 </tr>
 </thead>
