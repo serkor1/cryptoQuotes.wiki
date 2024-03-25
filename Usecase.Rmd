@@ -8,7 +8,8 @@ always_allow_html: true
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
-  comment = "#>"
+  comment = "#>",
+  warning = FALSE
 )
 ```
 
@@ -24,14 +25,14 @@ BTC <- cryptoQuotes::get_quote(
   ticker  = "BTCUSDT",
   source  = "binance",
   futures = FALSE,
-  from    = Sys.Date() - 14
+  from    = Sys.Date() - 100
 )
 
 ## 2) get fear and greed 
 ## index of the general
 ## cryptocurrency market
 fg_index <- cryptoQuotes::get_fgindex(
-  from = Sys.Date() - 14
+  from = Sys.Date() - 100
 )
 ```
 
@@ -40,8 +41,13 @@ All the returned  objects are `xts`-objects.
 ## Charting
 
 ```{r}
-quantmod::chartSeries(
-  x = BTC
+cryptoQuotes::chart(
+  ticker = BTC,
+  sub = list(
+    cryptoQuotes::volume(),
+    cryptoQuotes::fgi(fg_index)
+  )
 )
 ```
+
 

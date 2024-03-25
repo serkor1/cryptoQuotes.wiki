@@ -26,10 +26,42 @@ knitr::opts_chunk$set(
 
 ### Table of Contents
 
-- [Cryptocurrrency Price Data](https://github.com/serkor1/cryptoQuotes/wiki/Cryptocurrency-Price-Data) includes a discussion about the possible pitfalls of using fixed `tickers` across available `exchanges`, and the limits of each.
+- [Available Exchanges](https://github.com/serkor1/cryptoQuotes/wiki/Available-Exchanges) lists all available exchanges by endpoint.
+
+- [Limits and Restrictions](https://github.com/serkor1/cryptoQuotes/wiki/Limits-and-Restrictions) lists, and discusses, various limitations and restrictions on each `exchange`, and `endpoint`,
 
 - [Roadmap](https://github.com/serkor1/cryptoQuotes/wiki/Roadmap) includes a full list of currently planned future updates.
 
+- [Tickers](https://github.com/serkor1/cryptoQuotes/wiki/Tickers) summarizes all available `tickers` across `exchanges`, and the naming conventions on each `exchange`.
+
+- [Usecase](https://github.com/serkor1/cryptoQuotes/wiki/Usecase) displays a simple usecase for the library.
+
+
+## Vocabulary
+
+The vocabulary in this wiki is as follows,
+
+```{r,echo=FALSE}
+library(data.table)
+## 1) define  wiki vocabulary
+vocabulary <- data.table(
+  Terminology = c(
+    "Endpoint",
+    "Exchanges",
+    "Granularity",
+    "Tickers"
+  ),
+  Meaning = c(
+    "Refers to the various `get`-functions like the `get_quote()`- and `get_lsratio()`-functions",
+    "Refers to the `source`-parameter found in the various functions",
+    "Refers to the `interval`-parameter found in the various functions",
+    "Refers to the `ticker`-parameter found inthe various functions. These are the available cryptocurrency pairs like `BTCUSDT`."
+  )
+)
+
+## 2) print vocabulary
+gt::as_raw_html(gt::fmt_markdown(gt::gt(vocabulary)))
+```
 
 
 > This `wiki` covers the details about the `source`-code, that is deemed unfit for `pkgdown` and `vignettes`. For general use of the `cryptoQuotes`-package please refer to the general documentation on [pkgdown](https://serkor1.github.io/cryptoQuotes/) or the `vignettes` by running `vignette(package = "cryptoQuotes")`.
