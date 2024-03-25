@@ -43,6 +43,7 @@ fg_index <- cryptoQuotes::get_fgindex(
 
 All the returned  objects are `xts`-objects, with the following format,
 
+<div align="center">
 ```{r, echo=FALSE}
 ## 1) convert to 
 ## data.table
@@ -56,7 +57,7 @@ gt::as_raw_html(
   gt(DT)
 )
 ```
-
+</div>
 
 ## Charting
 
