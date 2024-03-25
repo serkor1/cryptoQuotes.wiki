@@ -30,23 +30,13 @@ All the returned objects are `xts`-objects.
 ## Charting
 
 ``` r
-plot <- cryptoQuotes::chart(
+cryptoQuotes::chart(
   ticker = BTC,
   sub = list(
     cryptoQuotes::volume(),
     cryptoQuotes::fgi(fg_index)
   )
 )
-
-htmlwidgets::saveWidget(plot, "plot.html")
-  htmltools::tags$iframe(
-    src="plot.html",
-    width="100%", 
-    height="800",
-    scrolling="no", 
-    seamless="seamless", 
-    frameBorder="0"
-  )
 ```
 
-<iframe src="plot.html" width="100%" height="800" scrolling="no" seamless="seamless" frameBorder="0"></iframe>
+<img src="Rplot.png" width="1353" />

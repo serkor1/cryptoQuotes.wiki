@@ -9,10 +9,11 @@ always_allow_html: true
 knitr::opts_chunk$set(
   collapse = FALSE,
   comment = "#>",
-  fig.path = "man/figures/Usecase-",
   message = FALSE,
   warning = FALSE
 )
+
+library("plotly")
 ```
 
 ## Cryptocurrency Market Data in R
@@ -42,26 +43,27 @@ All the returned  objects are `xts`-objects.
 
 ## Charting
 
-```{r}
-
-plot <- cryptoQuotes::chart(
+```{r, echo=FALSE, include=FALSE}
+cryptoQuotes::chart(
   ticker = BTC,
   sub = list(
     cryptoQuotes::volume(),
     cryptoQuotes::fgi(fg_index)
   )
 )
-
-htmlwidgets::saveWidget(plot, "plot.html")
-  htmltools::tags$iframe(
-    src="plot.html",
-    width="100%", 
-    height="800",
-    scrolling="no", 
-    seamless="seamless", 
-    frameBorder="0"
-  )
-
 ```
 
+```{r,eval=FALSE,fig.path="Rplot.png"}
+cryptoQuotes::chart(
+  ticker = BTC,
+  sub = list(
+    cryptoQuotes::volume(),
+    cryptoQuotes::fgi(fg_index)
+  )
+)
+```
+
+```{r, echo=FALSE}
+knitr::include_graphics("Rplot.png")
+```
 
