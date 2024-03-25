@@ -13,7 +13,9 @@ knitr::opts_chunk$set(
   warning = FALSE
 )
 
-library("plotly")
+# libraries
+library(data.table)
+library(gt)
 ```
 
 ## Cryptocurrency Market Data in R
@@ -39,21 +41,42 @@ fg_index <- cryptoQuotes::get_fgindex(
 )
 ```
 
-All the returned  objects are `xts`-objects.
+All the returned  objects are `xts`-objects, with the following format,
+
+```{r, echo=FALSE}
+## 1) convert to 
+## data.table
+DT <- as.data.table(
+  tail(BTC)
+)
+
+## 2) print table
+## as gt-table
+gt::as_raw_html(
+  gt(DT)
+)
+```
+
 
 ## Charting
+
+The returned market data can be charted and examined as follows,
 
 ```{r, echo=FALSE, include=FALSE}
 cryptoQuotes::chart(
   ticker = BTC,
   sub = list(
     cryptoQuotes::volume(),
+    cryptoQuotes::macd(),
     cryptoQuotes::fgi(fg_index)
   )
 )
 ```
 
 ```{r,eval=FALSE,fig.path="Rplot.png"}
+## Chart Bitcoin
+## with volume, MACD
+## and the fear and greed index
 cryptoQuotes::chart(
   ticker = BTC,
   sub = list(
