@@ -64,7 +64,7 @@ available_exchanges <- data.table(
 #   full_width = TRUE,
 #   position = 'center'
 # )
-gt::fmt_markdown(gt::gt(available_exchanges))
+gt::as_raw_html(gt::fmt_markdown(gt::gt(available_exchanges)))
 ```
 </div>
 
