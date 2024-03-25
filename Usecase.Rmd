@@ -23,7 +23,7 @@ library(gt)
 The main usecase of the `cryptoQuotes`-package is the available `get_`-functions. Below is a basic example of retrieving
 the daily price of Bitcoin.
 
-```{r}
+```{r, echo=TRUE, include=TRUE}
 ## 1) get BTC
 ## on the daily
 BTC <- cryptoQuotes::get_quote(
