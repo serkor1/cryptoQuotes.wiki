@@ -118,7 +118,7 @@ Assume that you need 2000 of the latest datapoints that is only
 available on Binance, then one solution to the 1000-limit is the
 following,
 
-    #> OHLC has 1999 rows!
+    #> OHLC has 2000 rows!
 
 ## Other Restrictions
 
