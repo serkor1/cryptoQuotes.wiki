@@ -118,7 +118,7 @@ Assume that you need 2000 of the latest datapoints that is only
 available on Binance, then one solution to the 1000-limit is the
 following,
 
-    #> OHLC has 2000 rows!
+    #> OHLC has 1999 rows!
 
 ## Other Restrictions
 
@@ -132,7 +132,7 @@ candles. See the example below,
 
 ### Restrictions by date and granularity (Example)
 
-    #> Error in source("~/Documents/Projects/cryptoQuotes.wiki/scr_render.R") : 
+    #> Error in source("~/Documents/Projects/cryptoQuotes.wiki/scr_render.R",  : 
     #>   ✖ Couldn't find "BTCUSDTM" on "kucoin".
     #> ✔ Run available_tickers(source = 'kucoin', futures = TRUE) to see available tickers.
     #> ℹ If the error persists please submit a bug report.

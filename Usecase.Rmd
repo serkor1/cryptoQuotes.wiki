@@ -63,7 +63,7 @@ gt::as_raw_html(
 
 The returned market data can be charted and examined as follows,
 
-```{r, echo=FALSE, include=FALSE}
+```{r, echo=TRUE, include=TRUE, eval=FALSE}
 cryptoQuotes::chart(
   ticker = BTC,
   sub = list(
@@ -74,20 +74,15 @@ cryptoQuotes::chart(
 )
 ```
 
-```{r,eval=FALSE,fig.path="Rplot.png"}
-## Chart Bitcoin
-## with volume, MACD
-## and the fear and greed index
-cryptoQuotes::chart(
+
+```{r, echo=FALSE, include=TRUE}
+plotly::export(cryptoQuotes::chart(
   ticker = BTC,
   sub = list(
     cryptoQuotes::volume(),
+    cryptoQuotes::macd(),
     cryptoQuotes::fgi(fg_index)
   )
-)
-```
-
-```{r, echo=FALSE}
-knitr::include_graphics("Rplot.png")
+))
 ```
 

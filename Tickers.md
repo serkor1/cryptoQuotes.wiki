@@ -2,8 +2,8 @@
 
 The number of available tickers is a moving target as various
 cryptocurrencies get listed and delisted from the various exchanges.
-This library focuses on active cryptourrencies, and as per 2024-03-25
-there are 6174 available tickers. Below is a breakdown on the per
+This library focuses on active cryptourrencies, and as per 2024-04-18
+there are 6333 available tickers. Below is a breakdown on the per
 exchange and market available tickers,
 
 <div align="center">
@@ -31,10 +31,10 @@ Spot
 Binance
 </td>
 <td style="text-align:center;">
-285
+294
 </td>
 <td style="text-align:center;">
-1204
+1246
 </td>
 </tr>
 <tr>
@@ -42,10 +42,10 @@ Binance
 Bitmart
 </td>
 <td style="text-align:center;">
-182
+185
 </td>
 <td style="text-align:center;">
-1219
+1282
 </td>
 </tr>
 <tr>
@@ -53,10 +53,10 @@ Bitmart
 Bybit
 </td>
 <td style="text-align:center;">
-351
+364
 </td>
 <td style="text-align:center;">
-531
+552
 </td>
 </tr>
 <tr>
@@ -64,10 +64,10 @@ Bybit
 Kraken
 </td>
 <td style="text-align:center;">
-151
+162
 </td>
 <td style="text-align:center;">
-683
+668
 </td>
 </tr>
 <tr>
@@ -75,10 +75,10 @@ Kraken
 Kucoin
 </td>
 <td style="text-align:center;">
-289
+294
 </td>
 <td style="text-align:center;">
-1279
+1286
 </td>
 </tr>
 </tbody>
@@ -122,7 +122,7 @@ Binance
 ATOMUSDT
 </td>
 <td style="text-align:center;">
-ATOMUSDT
+ATOMUSDC, ATOMUSDT
 </td>
 </tr>
 <tr>

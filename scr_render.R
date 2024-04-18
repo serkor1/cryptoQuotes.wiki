@@ -1,7 +1,9 @@
 # 1) remove all .md and .html
 # files
+Sys.setenv(OPENSSL_CONF="/dev/null")
+
 all_files <- list.files(
-  pattern = ".*\\.md|.*\\.html",
+  pattern = ".*\\.md|.*\\.html|.*\\.png",
   recursive = TRUE,
   full.names = TRUE
 )
