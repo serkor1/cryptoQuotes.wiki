@@ -73,7 +73,3 @@ cryptoQuotes::chart(
 )
 ```
 
-```{r included Image, echo=FALSE, fig.cap="A caption", out.width = '100%', fig.alt="Cryptocurrency Market Data in R"}
-knitr::include_graphics("Usecase_files/figure-gfm/charting-1.png")
-```
-
