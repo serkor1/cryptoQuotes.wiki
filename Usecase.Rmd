@@ -53,7 +53,7 @@ gt::as_raw_html(
 ```
 </div>
 
-## Charting
+## Interactive Charts
 
 The returned market data can be charted and examined as follows,
 
@@ -61,8 +61,9 @@ The returned market data can be charted and examined as follows,
 Sys.setenv(OPENSSL_CONF="/dev/null")
 ```
 
+### Dark Themed
 
-```{r charting, echo=TRUE, results='hide', fig.dpi=180, fig.align='center'}
+```{r charting(dark), echo=TRUE, results='hide', fig.dpi=180, fig.align='center', fig.alt="Charting cryptocurrency market data in R"}
 cryptoQuotes::chart(
   ticker = BTC,
   main = cryptoQuotes::kline(),
@@ -73,3 +74,18 @@ cryptoQuotes::chart(
 )
 ```
 
+### Light Themed
+
+```{r charting(light), echo=TRUE, results='hide', fig.dpi=180, fig.align='center', fig.alt="Charting cryptocurrency market data in R"}
+cryptoQuotes::chart(
+  ticker = BTC,
+  main = cryptoQuotes::kline(),
+  sub = list(
+    cryptoQuotes::volume(),
+    cryptoQuotes::macd()
+  ),
+  options = list(
+    dark = FALSE
+  )
+)
+```
