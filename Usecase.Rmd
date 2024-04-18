@@ -18,7 +18,11 @@ library(data.table)
 library(gt)
 ```
 
+
+
 ## Cryptocurrency Market Data in R
+
+### OHLC-V Data
 
 The main usecase of the `cryptoQuotes`-package is the available `get_`-functions. Below is a basic example of retrieving
 the daily price of Bitcoin.
@@ -28,14 +32,14 @@ the daily price of Bitcoin.
 ## on the daily
 BTC <- cryptoQuotes::get_quote(
   ticker  = "BTCUSDT",
-  source  = "binance",
+  source  = "bybit",
   futures = FALSE,
-  from    = Sys.Date() - 100
+  interval = "1d",
+  from = Sys.Date() - 100
 )
 ```
 
 All the returned  objects are `xts`-objects, with the following format,
-
 
 <div align="center">
 ```{r, echo=FALSE}
@@ -43,6 +47,36 @@ All the returned  objects are `xts`-objects, with the following format,
 ## data.table
 DT <- as.data.table(
   tail(BTC)
+)
+
+## 2) print table
+## as gt-table
+gt::as_raw_html(
+  gt(DT)
+)
+```
+</div>
+
+### Sentiment Data
+
+```{r, echo=TRUE, include=TRUE}
+## 1) get BTC
+## on the daily
+BTC_LSR <- cryptoQuotes::get_lsratio(
+  ticker  = "BTCUSDT",
+  source  = "bybit",
+  interval = "1d",
+  from = Sys.Date() - 100
+)
+```
+
+
+<div align="center">
+```{r, echo=FALSE}
+## 1) convert to 
+## data.table
+DT <- as.data.table(
+  tail(BTC_LSR)
 )
 
 ## 2) print table
@@ -67,9 +101,15 @@ Sys.setenv(OPENSSL_CONF="/dev/null")
 cryptoQuotes::chart(
   ticker = BTC,
   main = cryptoQuotes::kline(),
+  indicator = list(
+    cryptoQuotes::sma(n = 7),
+    cryptoQuotes::sma(n = 14),
+    cryptoQuotes::sma(n = 21)
+  ),
   sub = list(
     cryptoQuotes::volume(),
-    cryptoQuotes::macd()
+    cryptoQuotes::macd(),
+    cryptoQuotes::lsr(BTC_LSR)
   )
 )
 ```
@@ -80,9 +120,15 @@ cryptoQuotes::chart(
 cryptoQuotes::chart(
   ticker = BTC,
   main = cryptoQuotes::kline(),
+  indicator = list(
+    cryptoQuotes::sma(n = 7),
+    cryptoQuotes::sma(n = 14),
+    cryptoQuotes::sma(n = 21)
+  ),
   sub = list(
     cryptoQuotes::volume(),
-    cryptoQuotes::macd()
+    cryptoQuotes::macd(),
+    cryptoQuotes::lsr(BTC_LSR)
   ),
   options = list(
     dark = FALSE
