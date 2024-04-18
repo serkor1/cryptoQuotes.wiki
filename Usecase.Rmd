@@ -72,8 +72,8 @@ plotly::layout(
     cryptoQuotes::macd()
   )
 ),
-width = 1200,
-height = 1200
+width = Inf,
+height = Inf
 )
 
 ```
