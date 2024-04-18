@@ -63,13 +63,18 @@ Sys.setenv(OPENSSL_CONF="/dev/null")
 
 
 ```{r, echo=TRUE, include=TRUE, fig.dpi=180, fig.align='center'}
-cryptoQuotes::chart(
+plotly::layout(
+  cryptoQuotes::chart(
   ticker = BTC,
   main = cryptoQuotes::kline(),
   sub = list(
     cryptoQuotes::volume(),
     cryptoQuotes::macd()
   )
+),
+width = 1200,
+height = 1200
 )
+
 ```
 
