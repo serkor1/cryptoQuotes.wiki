@@ -62,19 +62,18 @@ Sys.setenv(OPENSSL_CONF="/dev/null")
 ```
 
 
-```{r, echo=TRUE, include=TRUE, fig.dpi=180, fig.align='center'}
-plotly::layout(
-  cryptoQuotes::chart(
+```{r charting, echo=TRUE, results='hide', fig.dpi=180, fig.align='center'}
+cryptoQuotes::chart(
   ticker = BTC,
   main = cryptoQuotes::kline(),
   sub = list(
     cryptoQuotes::volume(),
     cryptoQuotes::macd()
   )
-),
-width = Inf,
-height = Inf
 )
+```
 
+```{r included Image, echo=FALSE, fig.cap="A caption", out.width = '100%', fig.alt="Cryptocurrency Market Data in R"}
+knitr::include_graphics("Usecase_files/figure-gfm/charting-1.png")
 ```
 
