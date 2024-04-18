@@ -61,7 +61,7 @@ Sys.setenv(OPENSSL_CONF="/dev/null")
 ```
 
 
-```{r, echo=TRUE, include=TRUE}
+```{r, echo=TRUE, include=TRUE, fig.dpi=180, fig.align='center'}
 cryptoQuotes::chart(
   ticker = BTC,
   main = cryptoQuotes::kline(),
