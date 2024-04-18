@@ -36,6 +36,7 @@ BTC <- cryptoQuotes::get_quote(
 
 All the returned  objects are `xts`-objects, with the following format,
 
+
 <div align="center">
 ```{r, echo=FALSE}
 ## 1) convert to 
