@@ -18,7 +18,20 @@ library(data.table)
 library(gt)
 ```
 
+At the time of writing there are a few other `R` packages that extracts cryptocurrency market data in `R`. These include, but not limited to, the following,
 
+1. `crypto`
+2. `crypto2`
+3. `binancer`
+4. `coinmarketcapr`
+
+`crypto` is probably the oldest `R` library available, and `crypto2` is essentially a `fork` of it. `binancer` and `coinmarketcapr` are similar to these `libraries`. The most notable difference between these are that `binancer` uses `data.table` instead of `tibble`.
+
+`cryptoQuotes` differentiates itself in various ways. `cryptoQuotes` uses `xts`-objects, and provides a more flexible granularity than, for example, `crypto` and `crypto2` which only supports daily prices. `cryptoQuotes` supports all available `intervals` ranging from `seconds` to `months`. `binancer` also supports flexible granularity, but is limited to `OHLC-V`-data from `Binance` only. `cryptoQuotes` supports sentiment data on top of `OHLC-V`-data, not only from `Binance` but for all major cryptocurrency exchanges.
+
+`crypto2` advertises itself as being *fully research compliant* in the sense that it also extracts prices of cryptocurrencies that are either de-listed, or dead projects, to avoid *survivorship biases* in cryptocurrency research. `crypto` and `crypto2` uses webcrawlers to extract the market data, while `cryptoQuotes` uses public market data endpoints.
+
+The `cryptoQuotes` library is primarily used for developing and evaluating trading strategies, and analyzing the cryptocurrency market in general. It is not limited to major cryptocurrencies as the included cryptocurrency exchanges includes the likes `KuCoin` and `BitMart` where your average dog-themed cryptocurrency project is listed alongside the various ElonCumCoin-projects.
 
 ## Cryptocurrency Market Data in R
 
@@ -89,6 +102,10 @@ gt::as_raw_html(
 
 ## Interactive Charts
 
+> **NOTE:** Github restricts interactivity via GFM, and all the `plotly`-charts are therefore static images. All interactivity
+is maintained using `scripts`, `quarto` and/or `RMarkdown`.
+
+
 The returned market data can be charted and examined as follows,
 
 ```{r, echo=FALSE, include=FALSE, eval=TRUE}
@@ -132,6 +149,29 @@ cryptoQuotes::chart(
   ),
   options = list(
     dark = FALSE
+  )
+)
+```
+
+### Color Deficient
+
+```{r charting(defificiency), echo=TRUE, results='hide', fig.dpi=180, fig.align='center', fig.alt="Charting cryptocurrency market data in R"}
+cryptoQuotes::chart(
+  ticker = BTC,
+  main = cryptoQuotes::kline(),
+  indicator = list(
+    cryptoQuotes::sma(n = 7),
+    cryptoQuotes::sma(n = 14),
+    cryptoQuotes::sma(n = 21)
+  ),
+  sub = list(
+    cryptoQuotes::volume(),
+    cryptoQuotes::macd(),
+    cryptoQuotes::lsr(BTC_LSR)
+  ),
+  options = list(
+    dark = FALSE,
+    deficiency = TRUE
   )
 )
 ```
