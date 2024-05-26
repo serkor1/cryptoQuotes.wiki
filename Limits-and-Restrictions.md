@@ -101,8 +101,8 @@ Each exchange handles `API`-calls differently on calls that exceed the
 allowed limits. Binance, for example, returns the first 1000 data points
 while Bitmart throws an error. Below is an example from Bitmart,
 
-    #> Error in (function (..., row.names = NULL, check.rows = FALSE, check.names = TRUE,  : 
-    #>   arguments imply differing number of rows: 1, 0
+    #> Error in response[[which(idx)]] : 
+    #>   attempt to select less than one element in get1index
     #> [1] "try-error"
 
 As per version `1.3.0` there is no fix on this inconsistent behavior.
@@ -132,10 +132,8 @@ candles. See the example below,
 
 ### Restrictions by date and granularity (Example)
 
-    #> Error in source("~/Documents/Projects/cryptoQuotes.wiki/scr_render.R",  : 
-    #>   ✖ Couldn't find "BTCUSDTM" on "kucoin".
-    #> ✔ Run available_tickers(source = 'kucoin', futures = TRUE) to see available tickers.
-    #> ℹ If the error persists please submit a bug report.
+    #> Error in response[[which(idx)]] : 
+    #>   attempt to select less than one element in get1index
     #> [1] "try-error"
 
 The `error`-message indicates that the `BTCUSDT`-pair doesn’t exist on

@@ -2,8 +2,8 @@
 
 The number of available tickers is a moving target as various
 cryptocurrencies get listed and delisted from the various exchanges.
-This library focuses on active cryptourrencies, and as per 2024-04-19
-there are 6325 available tickers. Below is a breakdown on the per
+This library focuses on active cryptourrencies, and as per 2024-05-26
+there are 6489 available tickers. Below is a breakdown on the per
 exchange and market available tickers,
 
 <div align="center">
@@ -31,10 +31,10 @@ Spot
 Binance
 </td>
 <td style="text-align:center;">
-294
+293
 </td>
 <td style="text-align:center;">
-1246
+1272
 </td>
 </tr>
 <tr>
@@ -42,10 +42,10 @@ Binance
 Bitmart
 </td>
 <td style="text-align:center;">
-185
+189
 </td>
 <td style="text-align:center;">
-1278
+1335
 </td>
 </tr>
 <tr>
@@ -53,10 +53,10 @@ Bitmart
 Bybit
 </td>
 <td style="text-align:center;">
-366
+399
 </td>
 <td style="text-align:center;">
-546
+557
 </td>
 </tr>
 <tr>
@@ -64,10 +64,10 @@ Bybit
 Kraken
 </td>
 <td style="text-align:center;">
-162
+184
 </td>
 <td style="text-align:center;">
-668
+665
 </td>
 </tr>
 <tr>
@@ -75,10 +75,10 @@ Kraken
 Kucoin
 </td>
 <td style="text-align:center;">
-293
+300
 </td>
 <td style="text-align:center;">
-1287
+1295
 </td>
 </tr>
 </tbody>

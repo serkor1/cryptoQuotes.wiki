@@ -1,6 +1,6 @@
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-Updated 2024-04-19.
+Updated 2024-05-26.
 
 ## Planned features
 

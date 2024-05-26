@@ -18,6 +18,8 @@ library(data.table)
 library(gt)
 ```
 
+## Overview of cryptocurrency libraries in `R`
+
 At the time of writing there are a few other `R` packages that extracts cryptocurrency market data in `R`. These include, but not limited to, the following,
 
 1. `crypto`
@@ -37,8 +39,7 @@ The `cryptoQuotes` library is primarily used for developing and evaluating tradi
 
 ### OHLC-V Data
 
-The main usecase of the `cryptoQuotes`-package is the available `get_`-functions. Below is a basic example of retrieving
-the daily price of Bitcoin.
+The main usecase of the `cryptoQuotes`-package is the available `get_`-functions. Below is a basic example of retrieving the daily price of Bitcoin.
 
 ```{r, echo=TRUE, include=TRUE}
 ## 1) get BTC
@@ -73,8 +74,9 @@ gt::as_raw_html(
 ### Sentiment Data
 
 ```{r, echo=TRUE, include=TRUE}
-## 1) get BTC
-## on the daily
+## 1) get daily
+## Long-Short Ratio of
+## BTC on the daily chart
 BTC_LSR <- cryptoQuotes::get_lsratio(
   ticker  = "BTCUSDT",
   source  = "bybit",
