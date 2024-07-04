@@ -1,4 +1,5 @@
 ---
+title: "{cryptoQuotes}: Open Access to Cryptocurrency Market Data in R"
 output: github_document
 always_allow_html: true
 ---
