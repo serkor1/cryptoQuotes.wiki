@@ -21,6 +21,11 @@ knitr::opts_chunk$set(
 ![GitHub last commit (branch)](https://img.shields.io/github/last-commit/serkor1/cryptoQuotes/development)
 <!-- badges: end -->
 
+> [!NOTE]
+>
+> This wiki covers the details about the source code, that is deemed unfit for [{pkgdown}](https://serkor1.github.io/cryptoQuotes/)-documentation and vignettes. 
+> For general use of [{cryptoQuotes}](https://serkor1.github.io/cryptoQuotes/) please refer to the general documentation on [{pkgdown}](https://serkor1.github.io/cryptoQuotes/) or the vignettes by running `vignette(package = "cryptoQuotes")`.
+
 ## Introduction
 
 [{cryptoQuotes}](https://serkor1.github.io/cryptoQuotes/) is a high-level API-client to public market data endpoints from various `API`-providers. Collecting multiple `API`-providers into a single point of entry comes with a range of benefits, and limits. In this wiki these benefits and limits will be discussed.
@@ -60,8 +65,3 @@ vocabulary <- data.table(
 ## 2) print vocabulary
 gt::as_raw_html(gt::fmt_markdown(gt::gt(vocabulary)))
 ```
-
-
-> [!NOTE]
->
-> This `wiki` covers the details about the source code, that is deemed unfit for [{pkgdown}](https://serkor1.github.io/cryptoQuotes/)-documentation and `vignettes`. For general use of [{cryptoQuotes}](https://serkor1.github.io/cryptoQuotes/) please refer to the general documentation on [{pkgdown}](https://serkor1.github.io/cryptoQuotes/) or the `vignettes` by running `vignette(package = "cryptoQuotes")`.

@@ -22,10 +22,10 @@ library(gt)
 
 At the time of writing there are a few other `R` packages that extracts cryptocurrency market data in `R`. These include, but not limited to, the following,
 
-1. `crypto`
-2. `crypto2`
-3. `binancer`
-4. `coinmarketcapr`
+1. [{quantmod}](https://github.com/joshuaulrich/quantmod)
+2. [{crypto2}](https://github.com/sstoeckl/crypto2)
+3. [{binancer}](https://github.com/daroczig/binancer)
+4. [{coinmarketcapr}](https://github.com/amrrs/coinmarketcapr)
 
 `crypto` is probably the oldest `R` library available, and `crypto2` is essentially a `fork` of it. `binancer` and `coinmarketcapr` are similar to these `libraries`. The most notable difference between these are that `binancer` uses `data.table` instead of `tibble`.
 
