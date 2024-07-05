@@ -1,4 +1,3 @@
-
 ## Upper limit on returned data
 
 The API documentation and its quality varies significantly across
@@ -117,10 +116,9 @@ ohlc <- try(
     to   = Sys.Date()
   )
 )
-#> Error in rmarkdown::render("/home/serkan/Documents/Projects/cryptoQuotes.wiki/Limits and Restrictions.Rmd",  : 
+#> Error in source("~/Documents/Projects/cryptoQuotes.wiki/scr_render.R",  : 
 #>   ✖ Couldn't find "BTC_USDT" on "bitmart".
-#> ✔ Run available_tickers(source = 'bitmart', futures = FALSE) to see available
-#>   tickers.
+#> ✔ Run available_tickers(source = 'bitmart', futures = FALSE) to see available tickers.
 #> ℹ If the error persists please submit a bug report.
 ```
 
@@ -224,7 +222,7 @@ ohlc <- do.call(
 cat(
   "OHLC has",nrow(ohlc), "rows!"
 )
-#> OHLC has 2000 rows!
+#> OHLC has 1999 rows!
 ```
 
 ## Other Restrictions
@@ -253,10 +251,9 @@ ohlc <- try(
       to   = Sys.Date() - 363
     )
 )
-#> Error in rmarkdown::render("/home/serkan/Documents/Projects/cryptoQuotes.wiki/Limits and Restrictions.Rmd",  : 
+#> Error in source("~/Documents/Projects/cryptoQuotes.wiki/scr_render.R",  : 
 #>   ✖ Couldn't find "BTCUSDTM" on "kucoin".
-#> ✔ Run available_tickers(source = 'kucoin', futures = TRUE) to see available
-#>   tickers.
+#> ✔ Run available_tickers(source = 'kucoin', futures = TRUE) to see available tickers.
 #> ℹ If the error persists please submit a bug report.
 ```
 

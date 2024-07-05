@@ -1,10 +1,9 @@
-
 ## Available tickers
 
 The number of available tickers is a moving target as various
 cryptocurrencies get listed and delisted from the various exchanges.
 This library focuses on active cryptourrencies, and as per 2024-07-05
-there are 11590 available tickers. Below is a breakdown on the per
+there are 11591 available tickers. Below is a breakdown on the per
 exchange and market available tickers,
 
 <div align="center">
@@ -46,7 +45,7 @@ BitMart
 189
 </td>
 <td style="text-align:center;">
-1337
+1338
 </td>
 </tr>
 <tr>
@@ -68,7 +67,7 @@ Huobi (HTX)
 175
 </td>
 <td style="text-align:center;">
-766
+767
 </td>
 </tr>
 <tr>
@@ -101,7 +100,7 @@ MEXC
 379
 </td>
 <td style="text-align:center;">
-2935
+2934
 </td>
 </tr>
 </tbody>

@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-## Overview of cryptocurrency libraries in `R`
+## Overview of cryptocurrency packages in `R`
 
 At the time of writing there are a few other `R` packages that extracts
 cryptocurrency market data in `R`. These include, but not limited to,
@@ -11,42 +11,89 @@ the following,
 2.  [{crypto2}](https://github.com/sstoeckl/crypto2)
 3.  [{binancer}](https://github.com/daroczig/binancer)
 4.  [{coinmarketcapr}](https://github.com/amrrs/coinmarketcapr)
+5.  [{crypto}](https://github.com/JesseVent/crypto)
 
-`crypto` is probably the oldest `R` library available, and `crypto2` is
-essentially a `fork` of it. `binancer` and `coinmarketcapr` are similar
-to these `libraries`. The most notable difference between these are that
-`binancer` uses `data.table` instead of `tibble`.
+[{crypto}](https://github.com/JesseVent/crypto) is probably the oldest
+`R` package available but has been archived by CRAN, and is no longer
+actively maintained. The package has been forked and
+[{crypto2}](https://github.com/sstoeckl/crypto2) has now taken its
+place. [{binancer}](https://github.com/daroczig/binancer) and
+[{coinmarketcapr}](https://github.com/amrrs/coinmarketcapr), especially
+the latter, is similar to
+[{crypto2}](https://github.com/sstoeckl/crypto2) as they are both
+Coinmarketcap API-clients; the only difference is that
+[{coinmarketcapr}](https://github.com/amrrs/coinmarketcapr) uses
+[{data.table}](https://github.com/Rdatatable/data.table) whereas
+[{crypto2}](https://github.com/sstoeckl/crypto2) uses
+[{tibble}](https://github.com/tidyverse/tibble). Of these packages only
+[{crypto2}](https://github.com/sstoeckl/crypto2) is actively maintained.
 
-`cryptoQuotes` differentiates itself in various ways. `cryptoQuotes`
-uses `xts`-objects, and provides a more flexible granularity than, for
-example, `crypto` and `crypto2` which only supports daily prices.
-`cryptoQuotes` supports all available `intervals` ranging from `seconds`
-to `months`. `binancer` also supports flexible granularity, but is
-limited to `OHLC-V`-data from `Binance` only. `cryptoQuotes` supports
-sentiment data on top of `OHLC-V`-data, not only from `Binance` but for
-all major cryptocurrency exchanges.
+[{quantmod}](https://github.com/joshuaulrich/quantmod) and
+[{crypto2}](https://github.com/sstoeckl/crypto2) are more comparable in
+terms of retrieval of cryptocurrency market data, as both packages
+utilises the Coinmarketcap API;
+[{crypto2}](https://github.com/sstoeckl/crypto2) provides access via a
+webscraper, while [{quantmod}](https://github.com/joshuaulrich/quantmod)
+uses *Yahoo Finance* who provides cryptocurrency market data via
+Coinmarketcap too. These packages, in terms of data retrieval, differs
+in efficiency - [{quantmod}](https://github.com/joshuaulrich/quantmod)
+retrieves the data in fractions of what
+[{crypto2}](https://github.com/sstoeckl/crypto2) does, and delivers the
+data as [{xts}](https://github.com/joshuaulrich/xts)-objects.
+[{crypto2}](https://github.com/sstoeckl/crypto2) advertises itself as
+being *fully research compliant*, as it provides access to delisted
+cryptocurrency projects and thus minimizes *survivorship biases*; and to
+the best of our knowledge,
+[{quantmod}](https://github.com/joshuaulrich/quantmod) does so too.
 
-`crypto2` advertises itself as being *fully research compliant* in the
-sense that it also extracts prices of cryptocurrencies that are either
-de-listed, or dead projects, to avoid *survivorship biases* in
-cryptocurrency research. `crypto` and `crypto2` uses webcrawlers to
-extract the market data, while `cryptoQuotes` uses public market data
-endpoints.
+> \[!NOTE\]
+>
+> It is blasphemous to compare
+> [{quantmod}](https://github.com/joshuaulrich/quantmod) to any other
+> financial `R` package of the same class. We fully acknowledge the
+> superiority of [{quantmod}](https://github.com/joshuaulrich/quantmod)
+> in all aspects and are providing this discussion for research
+> purposes. If you, as an end-user or developer, find this discussion
+> biased please reach out.
 
-The `cryptoQuotes` library is primarily used for developing and
-evaluating trading strategies, and analyzing the cryptocurrency market
-in general. It is not limited to major cryptocurrencies as the included
-cryptocurrency exchanges includes the likes `KuCoin` and `BitMart` where
-your average dog-themed cryptocurrency project is listed alongside the
-various ElonCumCoin-projects.
+[{cryptoQuotes}](https://serkor1.github.io/cryptoQuotes/) differs from
+[{quantmod}](https://github.com/joshuaulrich/quantmod) and
+[{crypto2}](https://github.com/sstoeckl/crypto2) in various ways.
+Firstly, [{cryptoQuotes}](https://serkor1.github.io/cryptoQuotes/)
+retrieves the cryptocurrency market data directly from the
+cryptocurrency exchanges; in that sense it is more similar to
+[{binancer}](https://github.com/daroczig/binancer), but with a bigger
+arsenal of exchanges. Secondly,
+[{cryptoQuotes}](https://serkor1.github.io/cryptoQuotes/) provides a
+higher granularity level than
+[{crypto2}](https://github.com/sstoeckl/crypto2) and
+[{quantmod}](https://github.com/joshuaulrich/quantmod) who only provide
+hourly to weekly data;
+[{cryptoQuotes}](https://serkor1.github.io/cryptoQuotes/) provides the
+granularity from seconds to months. Thirdly,
+[{cryptoQuotes}](https://serkor1.github.io/cryptoQuotes/) uses
+interactive financial charts via [{plotly}](https://github.com/plotly),
+whereas [{quantmod}](https://github.com/joshuaulrich/quantmod) uses
+static base `R` plots. Fourthly,
+[{cryptoQuotes}](https://serkor1.github.io/cryptoQuotes/) provides
+access to cryptocurrency sentiment data.
+
+[{cryptoQuotes}](https://serkor1.github.io/cryptoQuotes/) is primarily
+intended for developing and evaluating trading strategies, and analyzing
+the cryptocurrency market in general. It is not limited to major
+cryptocurrencies as the included cryptocurrency exchanges includes the
+likes *KuCoin*, *BitMart* and *Huobi (HTX)* where your average
+dog-themed cryptocurrency project is listed alongside the various
+ElonCumCoin-projects.
 
 ## Cryptocurrency Market Data in R
 
 ### OHLC-V Data
 
-The main usecase of the `cryptoQuotes`-package is the available
-`get_`-functions. Below is a basic example of retrieving the daily price
-of Bitcoin.
+The main usecase of
+[{cryptoQuotes}](https://serkor1.github.io/cryptoQuotes/) is the
+available `get_`-functions. Below is a basic example of retrieving the
+daily price of Bitcoin.
 
 ``` r
 ## 1) get BTC
@@ -60,11 +107,13 @@ BTC <- cryptoQuotes::get_quote(
 )
 ```
 
-All the returned objects are `xts`-objects, with the following format,
+All the returned objects are
+[{xts}](https://github.com/joshuaulrich/xts)-objects, with the following
+format,
 
 <div align="center">
 
-<div id="razrapdmhz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="iaymqsfxjz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   &#10;  <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" bgcolor="#FFFFFF">
   <thead style="border-style: none;">
     <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -77,12 +126,6 @@ All the returned objects are `xts`-objects, with the following format,
     </tr>
   </thead>
   <tbody class="gt_table_body" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3;">
-    <tr style="border-style: none;"><td headers="index" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">2024-06-29 02:00:00</td>
-<td headers="open" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">60433.19</td>
-<td headers="high" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">61239.61</td>
-<td headers="low" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">60400.00</td>
-<td headers="close" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">60979.90</td>
-<td headers="volume" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">7932.130</td></tr>
     <tr style="border-style: none;"><td headers="index" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">2024-06-30 02:00:00</td>
 <td headers="open" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">60979.90</td>
 <td headers="high" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">63068.91</td>
@@ -111,8 +154,14 @@ All the returned objects are `xts`-objects, with the following format,
 <td headers="open" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">60211.10</td>
 <td headers="high" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">60503.22</td>
 <td headers="low" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">56752.13</td>
-<td headers="close" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">58436.00</td>
-<td headers="volume" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">23298.422</td></tr>
+<td headers="close" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">57056.28</td>
+<td headers="volume" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">25290.405</td></tr>
+    <tr style="border-style: none;"><td headers="index" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">2024-07-05 02:00:00</td>
+<td headers="open" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">57056.28</td>
+<td headers="high" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">57555.00</td>
+<td headers="low" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">53345.94</td>
+<td headers="close" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">56592.85</td>
+<td headers="volume" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">21194.082</td></tr>
   </tbody>
   &#10;  
 </table>
@@ -127,16 +176,16 @@ All the returned objects are `xts`-objects, with the following format,
 ## Long-Short Ratio of
 ## BTC on the daily chart
 BTC_LSR <- cryptoQuotes::get_lsratio(
-  ticker  = "BTCUSDT",
-  source  = "bybit",
+  ticker   = "BTCUSDT",
+  source   = "bybit",
   interval = "1d",
-  from = Sys.Date() - 100
+  from     = Sys.Date() - 100
 )
 ```
 
 <div align="center">
 
-<div id="zpgeiawfay" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="cxgqoopjvf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   &#10;  <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" bgcolor="#FFFFFF">
   <thead style="border-style: none;">
     <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -147,10 +196,6 @@ BTC_LSR <- cryptoQuotes::get_lsratio(
     </tr>
   </thead>
   <tbody class="gt_table_body" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3;">
-    <tr style="border-style: none;"><td headers="index" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">2024-06-29 02:00:00</td>
-<td headers="long" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">0.5761</td>
-<td headers="short" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">0.4239</td>
-<td headers="ls_ratio" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">1.359047</td></tr>
     <tr style="border-style: none;"><td headers="index" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">2024-06-30 02:00:00</td>
 <td headers="long" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">0.5726</td>
 <td headers="short" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">0.4274</td>
@@ -171,6 +216,10 @@ BTC_LSR <- cryptoQuotes::get_lsratio(
 <td headers="long" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">0.5839</td>
 <td headers="short" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">0.4161</td>
 <td headers="ls_ratio" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">1.403268</td></tr>
+    <tr style="border-style: none;"><td headers="index" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">2024-07-05 02:00:00</td>
+<td headers="long" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">0.5811</td>
+<td headers="short" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">0.4189</td>
+<td headers="ls_ratio" class="gt_row gt_right" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: right; font-variant-numeric: tabular-nums;" valign="middle" align="right">1.387205</td></tr>
   </tbody>
   &#10;  
 </table>
@@ -180,9 +229,12 @@ BTC_LSR <- cryptoQuotes::get_lsratio(
 
 ## Interactive Charts
 
-> **NOTE:** Github restricts interactivity via GFM, and all the
-> `plotly`-charts are therefore static images. All interactivity is
-> maintained using `scripts`, `quarto` and/or `RMarkdown`.
+> \[!NOTE\]
+>
+> Github restricts interactivity via GFM, and all the
+> [{plotly}](https://github.com/plotly)-charts are therefore static
+> images. All interactivity is maintained using `scripts`, `quarto`
+> and/or `R Markdown`.
 
 The returned market data can be charted and examined as follows,
 
