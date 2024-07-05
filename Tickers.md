@@ -1,9 +1,10 @@
+
 ## Available tickers
 
 The number of available tickers is a moving target as various
 cryptocurrencies get listed and delisted from the various exchanges.
-This library focuses on active cryptourrencies, and as per 2024-05-26
-there are 6489 available tickers. Below is a breakdown on the per
+This library focuses on active cryptourrencies, and as per 2024-07-05
+there are 11590 available tickers. Below is a breakdown on the per
 exchange and market available tickers,
 
 <div align="center">
@@ -31,32 +32,43 @@ Spot
 Binance
 </td>
 <td style="text-align:center;">
-293
+725
 </td>
 <td style="text-align:center;">
-1272
+1846
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-Bitmart
+BitMart
 </td>
 <td style="text-align:center;">
 189
 </td>
 <td style="text-align:center;">
-1335
+1337
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-Bybit
+Crypto.com
 </td>
 <td style="text-align:center;">
-399
+155
 </td>
 <td style="text-align:center;">
-557
+583
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Huobi (HTX)
+</td>
+<td style="text-align:center;">
+175
+</td>
+<td style="text-align:center;">
+766
 </td>
 </tr>
 <tr>
@@ -64,21 +76,32 @@ Bybit
 Kraken
 </td>
 <td style="text-align:center;">
-184
+211
 </td>
 <td style="text-align:center;">
-665
+717
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-Kucoin
+KuCoin
 </td>
 <td style="text-align:center;">
-300
+305
 </td>
 <td style="text-align:center;">
-1295
+1267
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+MEXC
+</td>
+<td style="text-align:center;">
+379
+</td>
+<td style="text-align:center;">
+2935
 </td>
 </tr>
 </tbody>
@@ -127,7 +150,7 @@ ATOMUSDC, ATOMUSDT
 </tr>
 <tr>
 <td style="text-align:left;">
-Bitmart
+BitMart
 </td>
 <td style="text-align:center;">
 ATOMUSDT
@@ -138,13 +161,24 @@ ATOM_USDT
 </tr>
 <tr>
 <td style="text-align:left;">
-Bybit
+Crypto.com
 </td>
 <td style="text-align:center;">
-ATOMUSDT
+ATOMUSD-PERP
 </td>
 <td style="text-align:center;">
-ATOMUSDT
+ATOM_USD, ATOM_USDT
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Huobi (HTX)
+</td>
+<td style="text-align:center;">
+ATOM-USDT
+</td>
+<td style="text-align:center;">
+atomusdt
 </td>
 </tr>
 <tr>
@@ -160,13 +194,24 @@ ATOMUSD, ATOMUSDT
 </tr>
 <tr>
 <td style="text-align:left;">
-Kucoin
+KuCoin
 </td>
 <td style="text-align:center;">
 ATOMUSDTM
 </td>
 <td style="text-align:center;">
 ATOM-USDC, ATOM-USDT
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+MEXC
+</td>
+<td style="text-align:center;">
+ATOM_USDT
+</td>
+<td style="text-align:center;">
+ATOMUSDC, ATOMUSDT
 </td>
 </tr>
 </tbody>
@@ -178,5 +223,7 @@ Although it could possible to map a set of `tickers` to the actual
 required `tickers` this would be hard to debug, and harder to maintain
 as the ecosystem evolves.
 
-> **Note:** If you believe you have a good and reliable solution, feel
-> free to make a pull-request!
+> \[!NOTE\]
+>
+> If you believe you have a good and reliable solution, feel free to
+> make a pull-request!
