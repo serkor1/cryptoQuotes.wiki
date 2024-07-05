@@ -11,7 +11,7 @@ knitr::opts_chunk$set(
   comment = "#>",
   message = FALSE,
   warning = FALSE,
-  echo = FALSE
+  echo    = FALSE
 )
 
 # libraries
@@ -30,13 +30,17 @@ The currently supported exchanges and their respective `API`-documentation are g
 ## 1) list all available
 ## exchanges and the links
 available_exchanges <- data.table(
-  Exchange = c("Binance", "Bitmart","Bybit", "Kraken", "Kucoin"),
+  Exchange = c("Binance", "BitMart","Bybit", "Kraken", "KuCoin", "Crypto.com", "MEXC", "Huobi (HTX)"),
   Spot     = c(
     "[https://binance-docs.github.io/apidocs/spot/en/](https://binance-docs.github.io/apidocs/spot/en/)",
     "[https://developer-pro.bitmart.com/en/spot/](https://developer-pro.bitmart.com/en/spot/)",
     "[https://bybit-exchange.github.io/docs/v5/intro](https://bybit-exchange.github.io/docs/v5/intro)",
     "[https://docs.kraken.com/rest/](https://docs.kraken.com/rest/)",
-    "[https://www.kucoin.com/docs/](https://www.kucoin.com/docs/)"
+    "[https://www.kucoin.com/docs/](https://www.kucoin.com/docs/)",
+    "[https://exchange-docs.crypto.com/](https://exchange-docs.crypto.com/exchange/v1/rest-ws/index.html#introduction)",
+    "[https://mexcdevelop.github.io/apidocs/spot_v3_en](https://mexcdevelop.github.io/apidocs/spot_v3_en/#introduction)",
+    "[https://www.htx.com/en-us/opend/newApiPages/](https://www.htx.com/en-us/opend/newApiPages/)"
+    
     
   ),
   Futures = c(
@@ -44,27 +48,18 @@ available_exchanges <- data.table(
     "[https://developer-pro.bitmart.com/en/futures/)](https://developer-pro.bitmart.com/en/futures/)",
     "[https://bybit-exchange.github.io/docs/v5/intro](https://bybit-exchange.github.io/docs/v5/intro)",
     "[https://docs.futures.kraken.com/#introduction](https://docs.futures.kraken.com/#introduction)",
-    "[https://www.kucoin.com/docs/](https://www.kucoin.com/docs/)"
+    "[https://www.kucoin.com/docs/](https://www.kucoin.com/docs/)",
+    "[https://exchange-docs.crypto.com/](https://exchange-docs.crypto.com/exchange/v1/rest-ws/index.html#introduction)",
+    "[https://mexcdevelop.github.io/apidocs/contract_v1_en](https://mexcdevelop.github.io/apidocs/contract_v1_en/#update-log)",
+    "[https://www.htx.com/en-us/opend/newApiPages/](https://www.htx.com/en-us/opend/newApiPages/)"
+  )
+)[order(Exchange)]
+
+gt::as_raw_html(
+  gt::fmt_markdown(
+    gt::gt(available_exchanges)
   )
 )
-
-## 2) create table
-## with exchanges and
-## documentation
-# kableExtra::kable_styling(
-#   knitr::kable(
-#     digits = 0,
-#     caption = 'Available Exchanges and API-documentation',
-#     align = 'lcc',
-#     table.attr = "style='width:100%;'",
-#     x = available_exchanges,
-#     escape = FALSE,
-#     format = 'markdown'
-#   ),
-#   full_width = TRUE,
-#   position = 'center'
-# )
-gt::as_raw_html(gt::fmt_markdown(gt::gt(available_exchanges)))
 ```
 </div>
 
@@ -74,67 +69,87 @@ The publicly available market data endpoints from the various exchanges varies i
 
 <div align="center">
 ```{r}
-## 1) list all available
-## exchanges and the links
-available_endpoint <- data.table(
-  Endpoint = c(
-    "Spot",
-    "Futures",
-    "Long-Short Ratio",
-    "Open Interest",
-    "Funding Rate"
-    ),
-  Binance  = c(
-    ":white_check_mark:",
-    ":white_check_mark:",
-    ":white_check_mark:",
-    ":white_check_mark:",
-    ":white_check_mark:"
-    ),
-  Bitmart  = c(
-    ":white_check_mark:",
-    ":white_check_mark:",
-    ":x:",
-    ":x:",
-    ":x:"
-    ),
-  Bybit    = c(
-    ":white_check_mark:",
-    ":white_check_mark:",
-    ":white_check_mark:",
-    ":white_check_mark:",
-    ":white_check_mark:"
-    ),
-  Kraken    = c(
-    ":white_check_mark:",
-    ":white_check_mark:",
-    ":white_check_mark:",
-    ":white_check_mark:",
-    ":x:"
-    ),
-  Kucoin    = c(
-    ":white_check_mark:",
-    ":white_check_mark:",
-    ":x:",
-    ":x:",
-    ":white_check_mark:"
-    )
+## 0) Get all available
+## endpoints
+endpoint_label <- c("Spot", "Futures", "Long-Short Ratio", "Open Interest", "Fundingrate")
+endpoint_value <- c("ohlc",    "ohlc",          "lsratio",      "interest",     "fundingrate")
+all_exchanges  <- suppressMessages(cryptoQuotes::available_exchanges())
+
+DT <- data.table::rbindlist(
+  lapply(
+    seq_along(all_exchanges),
+    FUN = function(i) {
+      
+      # 0) extract exchange
+      exchange <- all_exchanges[i]
+      
+      data.table::rbindlist(
+        lapply(
+          seq_along(endpoint_value),
+          FUN = function(j) {
+            
+            
+            # 0) generate table
+            DT <- data.table(
+              order    = j,
+              Exchange = exchange,
+              Endpoint = endpoint_label[j]
+            )
+            
+            DT[
+              ,
+              available := data.table::fifelse(
+                test = exchange %in% suppressMessages(cryptoQuotes::available_exchanges(endpoint_value[j])),
+                yes  = ":white_check_mark:",
+                no   =  ":x:"
+              )
+              ,
+            ]
+            
+            DT
+            
+            
+          }
+        )
+      )
+      
+      
+      
+      
+    }
+  )
 )
 
-## 4) present table
-## for as is
-kableExtra::kable_styling(
-  knitr::kable(
-    digits = 0,
-    caption = 'Available tickers by exchange and markets',
-    align = 'lccccc',
-    table.attr = "style='width:100%;'",
-    x = available_endpoint,
-    format = 'markdown'
-  ),
-  full_width = TRUE,
-  position = 'center'
+DT <- data.table::dcast(
+  data = DT,
+  formula = order +  Endpoint ~ Exchange,
+  value.var = "available"
 )
+
+data.table::setnames(
+  x = DT,
+  old = c("binance", "bitmart", "bybit", "crypto.com", "huobi", "kraken", "kucoin", "mexc"),
+  new = c("Binance", "BitMart", "Bybit", "Crypto.com", "Huobi (HTX)", "Kraken", "KuCoin", "MEXC")
+)
+
+DT[
+  ,
+  order := NULL
+  ,
+]
+
+gt::as_raw_html(
+  gt::fmt_markdown(
+    gt::cols_align(
+      data = gt::gt(DT,auto_align = FALSE),
+      align = "left",
+      columns = "Endpoint"
+      
+    )
+    
+  )
+)
+
 ```
 </div>
 
