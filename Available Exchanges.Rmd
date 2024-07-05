@@ -21,7 +21,7 @@ library(stringr)
 
 ## Available Exchanges
 
-The library currently supports 5 exchanges, and these are supported as long as they provide access to free public market data endpoints.
+The library currently supports `r length(suppressMessages(cryptoQuotes::available_exchanges()))` exchanges, and these are supported as long as they provide access to free public market data endpoints.
 
 The currently supported exchanges and their respective `API`-documentation are given below,
 
@@ -57,15 +57,17 @@ available_exchanges <- data.table(
 
 gt::as_raw_html(
   gt::fmt_markdown(
-    gt::gt(available_exchanges)
+    gt::gt(
+      available_exchanges,
+      caption = "API Documentation by exchange and endpoint.")
   )
 )
 ```
 </div>
 
-## Available Exchanges by Endpoint
+## Available Endpoints by Exchanges
 
-The publicly available market data endpoints from the various exchanges varies in quality, documentation and availability. Below is a table of exchanges by enpoint,
+The publicly available market data endpoints from the various exchanges varies in quality, documentation and availability. Below is a table of exchanges by endpoint,
 
 <div align="center">
 ```{r}
@@ -141,7 +143,10 @@ DT[
 gt::as_raw_html(
   gt::fmt_markdown(
     gt::cols_align(
-      data = gt::gt(DT,auto_align = FALSE),
+      data = gt::gt(
+        DT,
+        auto_align = FALSE,
+        caption = "Available Endpoints by Exchange"),
       align = "left",
       columns = "Endpoint"
       
@@ -153,8 +158,8 @@ gt::as_raw_html(
 ```
 </div>
 
-## Restrictions
-
-Some exchanges are subject to regulations, and region specific restrictions. It is not
+> [!CAUTION]
+>
+> Some exchanges are subject to regulations, and region specific restrictions. It is not
 possible to access to market data using Binance for, for example, US residents. This restriction can easily be mitigated by using a VPN connection. It is recommended, however, to use exchanges that comply with these regulations and restrictions where applicable. It is possible to access US based exchanges available in the library like Kraken, from the US.
 
