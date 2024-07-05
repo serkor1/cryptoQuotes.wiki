@@ -1,3 +1,4 @@
+
 ## Upper limit on returned data
 
 The API documentation and its quality varies significantly across
@@ -70,6 +71,28 @@ Bybit
 </tr>
 <tr>
 <td style="text-align:left;">
+Crypto.com
+</td>
+<td style="text-align:center;">
+300
+</td>
+<td style="text-align:center;">
+300
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Huobi (HTX)
+</td>
+<td style="text-align:center;">
+2000
+</td>
+<td style="text-align:center;">
+2000
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
 Kraken
 </td>
 <td style="text-align:center;">
@@ -81,13 +104,24 @@ Kraken
 </tr>
 <tr>
 <td style="text-align:left;">
-Kucoin
+KuCoin
 </td>
 <td style="text-align:center;">
 1500
 </td>
 <td style="text-align:center;">
 200
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+MEXC
+</td>
+<td style="text-align:center;">
+1000
+</td>
+<td style="text-align:center;">
+2000
 </td>
 </tr>
 </tbody>
@@ -116,9 +150,10 @@ ohlc <- try(
     to   = Sys.Date()
   )
 )
-#> Error in source("~/Documents/Projects/cryptoQuotes.wiki/scr_render.R",  : 
+#> Error in rmarkdown::render("/home/serkan/Documents/Projects/cryptoQuotes.wiki/Limits and Restrictions.Rmd",  : 
 #>   ✖ Couldn't find "BTC_USDT" on "bitmart".
-#> ✔ Run available_tickers(source = 'bitmart', futures = FALSE) to see available tickers.
+#> ✔ Run available_tickers(source = 'bitmart', futures = FALSE) to see available
+#>   tickers.
 #> ℹ If the error persists please submit a bug report.
 ```
 
@@ -222,7 +257,7 @@ ohlc <- do.call(
 cat(
   "OHLC has",nrow(ohlc), "rows!"
 )
-#> OHLC has 1999 rows!
+#> OHLC has 2000 rows!
 ```
 
 ## Other Restrictions
@@ -251,9 +286,10 @@ ohlc <- try(
       to   = Sys.Date() - 363
     )
 )
-#> Error in source("~/Documents/Projects/cryptoQuotes.wiki/scr_render.R",  : 
+#> Error in rmarkdown::render("/home/serkan/Documents/Projects/cryptoQuotes.wiki/Limits and Restrictions.Rmd",  : 
 #>   ✖ Couldn't find "BTCUSDTM" on "kucoin".
-#> ✔ Run available_tickers(source = 'kucoin', futures = TRUE) to see available tickers.
+#> ✔ Run available_tickers(source = 'kucoin', futures = TRUE) to see available
+#>   tickers.
 #> ℹ If the error persists please submit a bug report.
 ```
 

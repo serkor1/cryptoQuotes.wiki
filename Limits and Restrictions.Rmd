@@ -31,13 +31,13 @@ In this document the limits are inferred from the API documentation if declared;
 <div align="center">
 ```{r, echo = FALSE}
 # 1) Supported Exchanges
-exchange <- c('Binance', 'Kucoin', 'BitMart', 'Kraken', "Bybit")
+exchange <- c('Binance', 'KuCoin', 'BitMart', 'Kraken', "Bybit", "MEXC", "Crypto.com", "Huobi (HTX)")
 
 # 2) construct DT
 DT <- data.table(
       Exchange  = exchange,
-      Spot = c(1000, 1500, 200, 720, 1000),
-      Futures = c(1500, 200, 1200, 5000, 1000)
+      Spot = c(1000, 1500, 200, 720, 1000, 1000, 300, 2000),
+      Futures = c(1500, 200, 1200, 5000, 1000, 2000, 300, 2000)
     )[order(Exchange)]
 
 # 2) create
